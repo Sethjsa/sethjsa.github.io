@@ -74,6 +74,7 @@
         <button class="tag-pill" data-tag="security">security</button>
         <button class="tag-pill" data-tag="syntax">syntax</button>
       </p>
+      <p id="no-tag-matches" hidden>No publications have all the selected tags.</p>
 
       <section>
         <header><h1>2026</h1></header>
@@ -492,7 +493,7 @@
         function applyFilter() {
           rows.forEach(function (row) {
             var tags = row.dataset.tags.split(',');
-            var visible = activeTags.size === 0 || tags.some(function (t) { return activeTags.has(t); });
+            var visible = activeTags.size === 0 || Array.from(activeTags).every(function (t) { return tags.indexOf(t) !== -1; });
             row.hidden = !visible;
           });
           yearSections.forEach(function (section) {
@@ -500,6 +501,9 @@
               return !row.hidden;
             });
             section.hidden = !anyVisible;
+          });
+          document.getElementById('no-tag-matches').hidden = yearSections.some(function (section) {
+            return !section.hidden;
           });
         }
 

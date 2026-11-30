@@ -67,7 +67,11 @@ def parse_items(xml_bytes):
 
 
 def main():
-    xml_bytes = fetch_rss()
+    try:
+        xml_bytes = fetch_rss()
+    except Exception as e:
+        print(f"Failed to fetch Goodreads RSS ({e!r}) - leaving existing data alone", file=sys.stderr)
+        return
     items = parse_items(xml_bytes)
     items.sort(key=lambda i: i["read_at"], reverse=True)
 
