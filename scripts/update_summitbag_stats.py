@@ -38,6 +38,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -109,14 +110,87 @@ DOBIH_MATCH_RADIUS_M = 120.0
 # building a flag emoji. Not exhaustive - extend as new countries show up.
 COUNTRY_TO_ISO2 = {
     "Japan": "JP", "United Kingdom": "GB", "Isle of Man": "IM", "Ireland": "IE",
-    "United States": "US", "Iceland": "IS", "Faroe Islands": "FO", "Denmark": "DK",
-    "France": "FR", "Germany": "DE", "Netherlands": "NL", "Belgium": "BE",
-    "Czechia": "CZ", "Czech Republic": "CZ", "Finland": "FI", "Sweden": "SE",
-    "Norway": "NO", "Singapore": "SG", "Indonesia": "ID", "Malta": "MT",
-    "Spain": "ES", "Italy": "IT", "Portugal": "PT", "Switzerland": "CH",
-    "Austria": "AT", "Poland": "PL", "South Korea": "KR", "Korea": "KR",
-    "Canada": "CA", "Mexico": "MX", "Luxembourg": "LU",
+    "United States": "US", "United States of America": "US", "Iceland": "IS",
+    "Faroe Islands": "FO", "Denmark": "DK", "France": "FR", "Germany": "DE",
+    "Netherlands": "NL", "Belgium": "BE", "Czechia": "CZ", "Czech Republic": "CZ",
+    "Finland": "FI", "Sweden": "SE", "Norway": "NO", "Singapore": "SG",
+    "Indonesia": "ID", "Malta": "MT", "Spain": "ES", "Italy": "IT",
+    "Portugal": "PT", "Switzerland": "CH", "Austria": "AT", "Poland": "PL",
+    "South Korea": "KR", "Korea": "KR", "Canada": "CA", "Mexico": "MX",
+    "Luxembourg": "LU", "China": "CN", "Slovenia": "SI", "Croatia": "HR",
+    "Greece": "GR", "New Zealand": "NZ", "Australia": "AU",
 }
+
+COUNTRY_NAME_NORMALIZE = {
+    "United States of America": "United States",
+    "Czechia": "Czech Republic",
+}
+
+COUNTRIES_GEOJSON_URL = "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries.geojson"
+COUNTRIES_LOCAL_CACHE = Path("/tmp/countries.geojson")
+
+
+def _pip_ring(x, y, ring):
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / (yj - yi) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _pip_poly(x, y, poly):
+    if not _pip_ring(x, y, poly[0]):
+        return False
+    for hole in poly[1:]:
+        if _pip_ring(x, y, hole):
+            return False
+    return True
+
+
+def fetch_country_polygons():
+    """Load country polygons (from local /tmp cache if present, else from
+    datasets/geo-countries) for pure-Python point-in-polygon reverse geocoding."""
+    if COUNTRIES_LOCAL_CACHE.exists():
+        with open(COUNTRIES_LOCAL_CACHE, encoding="utf-8") as f:
+            gj = json.load(f)
+    else:
+        req = urllib.request.Request(COUNTRIES_GEOJSON_URL, headers={"User-Agent": "sethjsa.github.io stats script"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            gj = json.loads(resp.read().decode("utf-8"))
+    countries = []
+    for feat in gj["features"]:
+        name = feat["properties"].get("name") or feat["properties"].get("ADMIN")
+        if not name:
+            continue
+        name = COUNTRY_NAME_NORMALIZE.get(name, name)
+        g = feat["geometry"]
+        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        xs = [pt[0] for poly in polys for pt in poly[0]]
+        ys = [pt[1] for poly in polys for pt in poly[0]]
+        countries.append((name, min(xs), max(xs), min(ys), max(ys), polys))
+    return countries
+
+
+def country_for_latlng(lat, lng, countries):
+    if lat is None or lng is None:
+        return None
+    # Small island archipelago fallback where coastal start points fall slightly
+    # outside coarse land polygons.
+    if 61.3 <= lat <= 62.5 and -7.8 <= lng <= -6.2:
+        return "Faroe Islands"
+    if not countries:
+        return None
+    for name, minx, maxx, miny, maxy, polys in countries:
+        if minx <= lng <= maxx and miny <= lat <= maxy:
+            for poly in polys:
+                if _pip_poly(lng, lat, poly):
+                    return name
+    return None
 
 
 def flag_for_country(country_name):
@@ -544,76 +618,131 @@ def compute_dobih_coverage(activities):
     )
 
 
-def compute_global_coverage(activities):
-    """Match outdoor activity polylines against scripts/data/global_peaks.csv
-    (Open Peaks + Wikidata lists) and return (global_lists, global_countries)."""
-    if not GLOBAL_PEAKS_FILE.exists():
-        return [], []
+def _norm_peak_name(s):
+    """Normalize peak names for cross-source matching (strip diacritics,
+    prefixes like Mt./Mount, parentheticals, and punctuation)."""
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+    s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.sub(r"\b(mount|mt\.?|peak|san|dake|yama)\b", " ", s)
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return s
 
-    peaks = []
-    list_totals = collections.Counter()
-    country_totals = collections.Counter()
-    grid = collections.defaultdict(list)
-    with open(GLOBAL_PEAKS_FILE, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            lat = float(row["lat"])
-            lng = float(row["lng"])
-            height_m = round(float(row["metres"])) if row.get("metres") else 0
-            country = row.get("country", "")
-            codes = [c for c in row["lists"].split(",") if c]
-            pk = {
-                "id": row["id"],
-                "name": row["name"],
-                "height_m": height_m,
-                "lat": lat,
-                "lng": lng,
-                "country": country,
-                "codes": codes,
-            }
-            peaks.append(pk)
-            for c in codes:
-                list_totals[c] += 1
-            if country:
-                country_totals[country] += 1
-            grid[(int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05)))].append(pk)
 
-    climb_counts = _match_activities_to_hills(activities, grid, GLOBAL_MATCH_RADIUS_M)
-
-    bagged_by_list = collections.defaultdict(list)
-    bagged_by_country = collections.defaultdict(list)
-    for pk in peaks:
-        cnt = climb_counts.get(pk["id"], 0)
-        if cnt > 0:
-            entry = {"name": pk["name"], "height_m": pk["height_m"], "count": cnt}
-            for c in pk["codes"]:
-                bagged_by_list[c].append(entry)
-            if pk["country"]:
-                bagged_by_country[pk["country"]].append(entry)
-
+def compute_global_coverage(activities, peaks_sorted):
+    """Match outdoor activity polylines AND bagged Summit Bag peaks against
+    scripts/data/global_peaks.csv for curated global lists (Hyakumeizan,
+    Colorado 14ers, Country Highpoints), and group all non-UK bagged peaks by
+    reverse-geocoded country."""
     global_lists = []
-    for code, label, canonical_total in GLOBAL_LISTS:
-        summits = sorted(bagged_by_list.get(code, []), key=lambda s: (-s["height_m"], s["name"]))
-        total = canonical_total or list_totals.get(code, 0)
-        if summits and total > 0:
-            global_lists.append({
-                "code": code,
-                "name": label,
-                "bagged": len(summits),
-                "total": total,
-                "pct": round(len(summits) / total * 100, 1),
-                "summits": summits,
-            })
-    global_lists.sort(key=lambda r: (r["pct"], r["bagged"]), reverse=True)
+    if GLOBAL_PEAKS_FILE.exists():
+        peaks = []
+        list_totals = collections.Counter()
+        grid = collections.defaultdict(list)
+        with open(GLOBAL_PEAKS_FILE, encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                lat = float(row["lat"])
+                lng = float(row["lng"])
+                height_m = round(float(row["metres"])) if row.get("metres") else 0
+                country = row.get("country", "")
+                codes = [c for c in row["lists"].split(",") if c]
+                pk = {
+                    "id": row["id"],
+                    "name": row["name"],
+                    "norm": _norm_peak_name(row["name"]),
+                    "height_m": height_m,
+                    "lat": lat,
+                    "lng": lng,
+                    "country": country,
+                    "codes": codes,
+                }
+                peaks.append(pk)
+                for c in codes:
+                    list_totals[c] += 1
+                grid[(int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05)))].append(pk)
+
+        climb_counts = _match_activities_to_hills(activities, grid, GLOBAL_MATCH_RADIUS_M)
+
+        # Also match bagged peaks by normalized name + country so peaks whose
+        # short summit spur was simplified away in Strava's summary_polyline
+        # (e.g. Mt. Washiba) are still counted, and fill in missing elevations.
+        act_by_id = {a["id"]: a for a in activities}
+        peak_heights = {}
+        peak_name_counts = collections.Counter()
+        for p in peaks_sorted:
+            if p.get("type") == "Ski":
+                continue
+            p_country = p.get("location_country")
+            p_norm = _norm_peak_name(p["name"])
+            if not p_norm:
+                continue
+            a = act_by_id.get(p.get("activity_id"))
+            a_ll = a.get("start_latlng") if a else None
+            for pk in peaks:
+                if p_country and pk["country"] and p_country != pk["country"]:
+                    continue
+                # Guard against same-name peaks in different regions (e.g.
+                # Mount Tsurugi in Toyama vs Tokushima, or Mount Kita in
+                # Southern Alps vs Kita-Hotaka in Northern Alps).
+                if a_ll and (abs(a_ll[0] - pk["lat"]) > 0.35 or abs(a_ll[1] - pk["lng"]) > 0.35):
+                    continue
+                # Match exact normalized name, or explicit summit-subpeak
+                # forms (e.g. "kengamine fuji" -> "fuji", "okuhotaka" -> "hotaka")
+                # without matching generic directional prefixes like "kita".
+                matched = (
+                    p_norm == pk["norm"]
+                    or (pk["norm"] == "fuji" and "fuji" in p_norm.split())
+                    or (pk["norm"] == "hotaka" and p_norm == "okuhotaka")
+                )
+                if matched:
+                    peak_name_counts[pk["id"]] += 1
+                    if p.get("height_m", 0) > peak_heights.get(pk["id"], 0):
+                        peak_heights[pk["id"]] = p["height_m"]
+
+        bagged_by_list = collections.defaultdict(list)
+        for pk in peaks:
+            cnt = max(climb_counts.get(pk["id"], 0), peak_name_counts.get(pk["id"], 0))
+            if cnt > 0:
+                h = pk["height_m"] or peak_heights.get(pk["id"], 0)
+                entry = {"name": pk["name"], "height_m": h, "count": cnt}
+                for c in pk["codes"]:
+                    bagged_by_list[c].append(entry)
+
+        for code, label, canonical_total in GLOBAL_LISTS:
+            summits = sorted(bagged_by_list.get(code, []), key=lambda s: (-s["height_m"], s["name"]))
+            total = canonical_total or list_totals.get(code, 0)
+            if summits and total > 0:
+                global_lists.append({
+                    "code": code,
+                    "name": label,
+                    "bagged": len(summits),
+                    "total": total,
+                    "pct": round(len(summits) / total * 100, 1),
+                    "summits": summits,
+                })
+        global_lists.sort(key=lambda r: (r["pct"], r["bagged"]), reverse=True)
+
+    # Worldwide by country: aggregate all non-UK/Isle-of-Man bagged peaks from
+    # Summit Bag (excluding lift-served downhill Ski), grouped by reverse-geocoded
+    # country, with repeat climb counts.
+    by_country_tally = collections.defaultdict(collections.Counter)
+    for p in peaks_sorted:
+        if p.get("type") == "Ski":
+            continue
+        country = p.get("location_country")
+        if not country or country in ("United Kingdom", "Isle of Man"):
+            continue
+        by_country_tally[country][(p["name"], p["height_m"])] += 1
 
     global_countries = []
-    for country, summits in bagged_by_country.items():
-        summits_sorted = sorted(summits, key=lambda s: (-s["height_m"], s["name"]))
-        total = country_totals.get(country, 0)
+    for country, tally in by_country_tally.items():
+        summits_sorted = sorted(
+            [{"name": n, "height_m": h, "count": cnt} for (n, h), cnt in tally.items()],
+            key=lambda s: (-s["height_m"], s["name"]),
+        )
         global_countries.append({
             "name": country,
             "flag": flag_for_country(country),
             "bagged": len(summits_sorted),
-            "total": total,
             "summits": summits_sorted,
         })
     global_countries.sort(key=lambda r: (-r["bagged"], r["name"]))
@@ -622,6 +751,28 @@ def compute_global_coverage(activities):
 
 def save_state(state):
     peaks_sorted = sorted(state["peaks"].values(), key=lambda p: p["date"])
+
+    # Backfill location_country and flag on peaks from their activity's
+    # start_latlng (Strava frequently returns location_country=null).
+    if any(not p.get("location_country") and p.get("activity_id") in state["activities"] for p in peaks_sorted):
+        try:
+            country_polys = fetch_country_polygons()
+        except Exception as e:
+            print(f"Failed to load country polygons ({e!r}) - country flags will be omitted", file=sys.stderr)
+            country_polys = None
+        if country_polys:
+            for p in peaks_sorted:
+                if not p.get("location_country"):
+                    a = state["activities"].get(p.get("activity_id"))
+                    ll = a.get("start_latlng") if a else None
+                    if ll and len(ll) == 2:
+                        c = country_for_latlng(ll[0], ll[1], country_polys)
+                        if c:
+                            p["location_country"] = c
+                            p["flag"] = flag_for_country(c)
+                elif not p.get("flag"):
+                    p["flag"] = flag_for_country(p["location_country"])
+
     latest_peaks = [dict(p) for p in reversed(peaks_sorted[-5:])]
     # A single day out often bags several peaks along one route (e.g. a
     # ridge walk) - only the highest of those should be a top-peaks
@@ -717,7 +868,7 @@ def save_state(state):
     distance_totals_km = {k: round(v) for k, v in distance_totals_km.items()}
 
     hill_lists, country_hills = compute_dobih_coverage(state["activities"].values())
-    global_lists, global_countries = compute_global_coverage(state["activities"].values())
+    global_lists, global_countries = compute_global_coverage(state["activities"].values(), peaks_sorted)
 
     # Most-climbed peaks across all non-lift-assisted ascents
     climb_tally = collections.Counter()

@@ -10,8 +10,8 @@ latest_peaks:
   type: Run
   date: '2026-12-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21471059828
   activity_name: 60' Fleshwick + Bradda
 - name: Lhiattee ny Beinnee
@@ -19,8 +19,8 @@ latest_peaks:
   type: Run
   date: '2026-12-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21457523173
   activity_name: 70' Trail
 - name: Cronk ny Arrey Laa
@@ -28,8 +28,8 @@ latest_peaks:
   type: Run
   date: '2026-12-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21457523173
   activity_name: 70' Trail
 - name: Mull Hill
@@ -37,8 +37,8 @@ latest_peaks:
   type: Run
   date: '2026-12-22'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21432404862
   activity_name: Trail Part 2
 - name: Whinlatter Top
@@ -46,8 +46,8 @@ latest_peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 top_peaks:
@@ -56,8 +56,8 @@ top_peaks:
   type: Hike
   date: '2022-08-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7687842154
   activity_name: Quandary Peak - 1st 14er
 - name: Kengamine - Mt Fuji
@@ -65,8 +65,8 @@ top_peaks:
   type: Hike
   date: '2026-08-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19593361636
   activity_name: Mt Fuji
 - name: Mt Rinjani
@@ -74,8 +74,8 @@ top_peaks:
   type: Hike
   date: '2025-04-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Indonesia
+  flag: 🇮🇩
   activity_id: 14351074800
   activity_name: Mt Rinjani Day 2
 - name: Mount Okuhotaka
@@ -83,8 +83,8 @@ top_peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mount Yari
@@ -92,31 +92,31 @@ top_peaks:
   type: Hike
   date: '2026-07-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19318490639
   activity_name: Kita Alps Traverse - Day 4
 most_climbed:
 - name: Lhiattee ny Beinnee
   height_m: 301
   count: 10
-  flag: null
+  flag: 🇮🇲
 - name: Bradda Hill
   height_m: 233
   count: 8
-  flag: null
+  flag: 🇮🇲
 - name: Cronk ny Arrey Laa
   height_m: 439
   count: 8
-  flag: null
+  flag: 🇮🇲
 - name: South Barrule
   height_m: 483
   count: 7
-  flag: null
+  flag: 🇮🇲
 - name: Beinn-y-Phott
   height_m: 544
   count: 5
-  flag: null
+  flag: 🇮🇲
 hill_lists:
 - code: Manx
   name: Manx Hills
@@ -777,33 +777,33 @@ country_hills:
 global_lists:
 - code: JP100
   name: Japan 100 Famous
-  bagged: 6
+  bagged: 8
   total: 100
-  pct: 6.0
+  pct: 8.0
   summits:
-  - &id084
-    name: Hotakadake
+  - name: Mount Fuji
+    height_m: 3776
+    count: 1
+  - name: Mount Hotaka
     height_m: 3190
     count: 1
-  - &id085
-    name: Yarigadake
+  - name: Mount Yari
     height_m: 3180
     count: 2
-  - &id086
-    name: Tateyama
+  - name: Mount Tate
     height_m: 3015
     count: 1
-  - &id087
-    name: Mount Yakushi
+  - name: Mount Tsurugi (Toyama)
+    height_m: 2999
+    count: 1
+  - name: Mount Yakushi
     height_m: 2926
     count: 1
-  - &id088
-    name: Mount Fuji
-    height_m: 0
+  - name: Mount Washiba
+    height_m: 2924
     count: 1
-  - &id089
-    name: Mount Kurobegorō
-    height_m: 0
+  - name: Mount Kurobegorō
+    height_m: 2840
     count: 1
 - code: CO14
   name: Colorado 14ers
@@ -811,8 +811,7 @@ global_lists:
   total: 58
   pct: 1.7
   summits:
-  - &id090
-    name: Quandary Peak
+  - name: Quandary Peak
     height_m: 4348
     count: 1
 - code: CHP
@@ -821,76 +820,383 @@ global_lists:
   total: 188
   pct: 1.1
   summits:
-  - &id083
-    name: Fuji-san
+  - name: Fuji-san
     height_m: 3776
     count: 1
-  - &id091
-    name: Ta' Dmejrek
+  - name: Ta' Dmejrek
     height_m: 253
     count: 1
 global_countries:
 - name: Japan
   flag: 🇯🇵
-  bagged: 10
-  total: 146
+  bagged: 41
   summits:
-  - *id083
-  - *id084
-  - *id085
-  - *id086
-  - name: Tsurugi Dake
-    height_m: 2998
+  - name: Kengamine - Mt Fuji
+    height_m: 3776
     count: 1
-  - *id087
-  - name: Washiba Dake
+  - name: Joujugatake Peak
+    height_m: 3734
+    count: 1
+  - name: Mishimagatake Peak
+    height_m: 3734
+    count: 1
+  - name: Asahidake Peak
+    height_m: 3733
+    count: 1
+  - name: Kusushidake Peak
+    height_m: 3725
+    count: 1
+  - name: Sengendake
+    height_m: 3722
+    count: 1
+  - name: Mount Okuhotaka
+    height_m: 3190
+    count: 1
+  - name: Mount Yari
+    height_m: 3180
+    count: 1
+  - name: Mount Kita-Hotaka
+    height_m: 3106
+    count: 1
+  - name: Mount Karasawa
+    height_m: 3103
+    count: 1
+  - name: Mt. Ohbami
+    height_m: 3101
+    count: 1
+  - name: Mount Mae-Hotaka
+    height_m: 3090
+    count: 1
+  - name: Mount Naka
+    height_m: 3084
+    count: 1
+  - name: Mount Minami
+    height_m: 3033
+    count: 1
+  - name: Mt. Tate
+    height_m: 3015
+    count: 1
+  - name: Oyama
+    height_m: 3003
+    count: 1
+  - name: Mount Fuji-no-Oritate
+    height_m: 2999
+    count: 1
+  - name: Mt. Tsurugi
+    height_m: 2999
+    count: 1
+  - name: Mt. Yakushi
+    height_m: 2926
+    count: 1
+  - name: Mt. Washiba
     height_m: 2924
     count: 1
-  - name: Happo One and Karamatsu Dake
+  - name: Mt. Kita-Yakushi
+    height_m: 2900
+    count: 1
+  - name: Mt. Masago
+    height_m: 2861
+    count: 1
+  - name: Mt. Sugoroku
+    height_m: 2860
+    count: 1
+  - name: Mt. Mitsumatarenge
+    height_m: 2841
+    count: 1
+  - name: Mt. Kurobegoro
+    height_m: 2840
+    count: 1
+  - name: Mt. Mae-Tsurugi
+    height_m: 2813
+    count: 1
+  - name: Mt. Momisawa
+    height_m: 2755
+    count: 1
+  - name: Mt. Shishi
+    height_m: 2714
+    count: 1
+  - name: Mt. Karamatsu
     height_m: 2696
     count: 1
-  - *id088
-  - *id089
+  - name: Mt. Kitanomata
+    height_m: 2662
+    count: 1
+  - name: Mt. Akagi
+    height_m: 2622
+    count: 1
+  - name: Mt. Tonbi
+    height_m: 2616
+    count: 1
+  - name: Mt. Ecchuzawa
+    height_m: 2592
+    count: 1
+  - name: Mayama
+    height_m: 2585
+    count: 1
+  - name: Mt. Taro
+    height_m: 2373
+    count: 1
+  - name: Zara Pass
+    height_m: 2348
+    count: 1
+  - name: Hangetsu-san
+    height_m: 1753
+    count: 1
+  - name: 猫越岳
+    height_m: 1035
+    count: 1
+  - name: Nishina Pass
+    height_m: 897
+    count: 1
+  - name: Mt. Omuro
+    height_m: 580
+    count: 1
+  - name: Atagoyama
+    height_m: 26
+    count: 1
+- name: Italy
+  flag: 🇮🇹
+  bagged: 34
+  summits:
+  - name: Croda del Becco - Seekofel
+    height_m: 2810
+    count: 1
+  - name: Lagazuòi Piccolo
+    height_m: 2778
+    count: 1
+  - name: Nuvolau
+    height_m: 2574
+    count: 1
+  - name: Forcella Lagazuoi
+    height_m: 2572
+    count: 2
+  - name: Forcella Travenanzes
+    height_m: 2507
+    count: 1
+  - name: Forca d Lago
+    height_m: 2486
+    count: 1
+  - name: Forcella Val d'Arcia
+    height_m: 2474
+    count: 1
+  - name: Forcella Averau
+    height_m: 2435
+    count: 1
+  - name: Forcella Sora Forno
+    height_m: 2388
+    count: 1
+  - name: Torre Grande
+    height_m: 2361
+    count: 1
+  - name: Forcella di Col Duro
+    height_m: 2302
+    count: 1
+  - name: Cime di Col Rean
+    height_m: 2281
+    count: 1
+  - name: Forcella Ambrizzola
+    height_m: 2277
+    count: 1
+  - name: Forcella Col Negro di Coldai
+    height_m: 2199
+    count: 1
+  - name: Forcella Coldai
+    height_m: 2191
+    count: 1
+  - name: Jú de Limo
+    height_m: 2172
+    count: 1
+  - name: Jù dal'Ega
+    height_m: 2157
+    count: 1
+  - name: Falzarego Pass
+    height_m: 2109
+    count: 1
+  - name: Forcella di Col Rean
+    height_m: 2107
+    count: 1
+  - name: Forcella di Col Roan
+    height_m: 2075
+    count: 1
+  - name: Forcella de la Puina
+    height_m: 2034
+    count: 1
+  - name: Forcella Roan
+    height_m: 1999
+    count: 1
+  - name: Forcella Forada
+    height_m: 1977
+    count: 1
+  - name: Forcella del Camp
+    height_m: 1933
+    count: 1
+  - name: Passo Rutorto
+    height_m: 1931
+    count: 1
+  - name: Col delle Crepe
+    height_m: 1900
+    count: 1
+  - name: Valaraz
+    height_m: 1883
+    count: 1
+  - name: Forcella Dagarei
+    height_m: 1642
+    count: 1
+  - name: Forcella Pongol
+    height_m: 1549
+    count: 1
+  - name: Forcella Folega
+    height_m: 1547
+    count: 1
+  - name: Bocchetta di Moregge
+    height_m: 1108
+    count: 1
+  - name: Monte Castel di Leves
+    height_m: 966
+    count: 1
+  - name: Colle del Ghisallo
+    height_m: 754
+    count: 1
+  - name: Sella di Osigo
+    height_m: 494
+    count: 1
+- name: China
+  flag: 🇨🇳
+  bagged: 16
+  summits:
+  - name: Bright Summit Peak
+    height_m: 1860
+    count: 2
+  - name: Celestial Capital Peak (Tiandu Peak)
+    height_m: 1829
+    count: 1
+  - name: 平天矼
+    height_m: 1822
+    count: 2
+  - name: Alchemy Peak
+    height_m: 1821
+    count: 1
+  - name: 贡阳山
+    height_m: 1800
+    count: 1
+  - name: Aoyu Fish Peak
+    height_m: 1789
+    count: 2
+  - name: 莲蕊峰
+    height_m: 1775
+    count: 2
+  - name: 耕云峰
+    height_m: 1717
+    count: 1
+  - name: 玉屏峰
+    height_m: 1712
+    count: 1
+  - name: 老人峰
+    height_m: 1530
+    count: 1
+  - name: Mount Jiuhua
+    height_m: 1344
+    count: 1
+  - name: Tiantai
+    height_m: 1308
+    count: 1
+  - name: 大花台峰
+    height_m: 1299
+    count: 1
+  - name: 蜡烛峰
+    height_m: 1263
+    count: 1
+  - name: 莲台峰
+    height_m: 1220
+    count: 1
+  - name: 插霄峰
+    height_m: 840
+    count: 1
 - name: United States
   flag: 🇺🇸
-  bagged: 7
-  total: 2850
+  bagged: 16
   summits:
-  - *id090
+  - name: Quandary Peak
+    height_m: 4348
+    count: 1
   - name: Telegraph Peak
-    height_m: 2740
+    height_m: 2713
     count: 1
   - name: Cucamonga Peak
-    height_m: 2701
+    height_m: 2695
+    count: 1
+  - name: Bighorn Peak
+    height_m: 2575
     count: 1
   - name: Timber Mountain
-    height_m: 2532
+    height_m: 2521
+    count: 1
+  - name: Bertha Peak
+    height_m: 2499
+    count: 1
+  - name: Sentinel Dome
+    height_m: 2475
+    count: 1
+  - name: Icehouse Saddle
+    height_m: 2265
     count: 1
   - name: Horsetooth Mountain
-    height_m: 2212
+    height_m: 2197
     count: 1
-  - name: Liberty Cap
-    height_m: 2158
+  - name: Wawona Point
+    height_m: 1992
+    count: 1
+  - name: Union Point
+    height_m: 1930
     count: 1
   - name: Old Rag Mountain
-    height_m: 1003
+    height_m: 998
     count: 1
+  - name: Annapolis Rock
+    height_m: 538
+    count: 1
+  - name: Red Butte
+    height_m: 102
+    count: 1
+  - name: Alamo Heights
+    height_m: 76
+    count: 1
+  - name: Federal Hill
+    height_m: 13
+    count: 3
 - name: France
   flag: 🇫🇷
-  bagged: 6
-  total: 1248
+  bagged: 14
   summits:
-  - name: Tête de Paccaly
-    height_m: 2467
+  - name: Pointe Percée
+    height_m: 2750
+    count: 1
+  - name: Trou de la Mouche
+    height_m: 2453
+    count: 1
+  - name: Mount Lachat
+    height_m: 2050
     count: 1
   - name: Pointe des Delevrets
     height_m: 1966
     count: 1
+  - name: Col de l'Oulettaz
+    height_m: 1925
+    count: 1
+  - name: Tête des Annes
+    height_m: 1869
+    count: 1
   - name: Roc des Arces
     height_m: 1772
     count: 1
-  - name: Tête du Danay
-    height_m: 1731
+  - name: Col des Annes
+    height_m: 1721
+    count: 1
+  - name: Col de Châtillon
+    height_m: 1690
+    count: 1
+  - name: Mont Baron
+    height_m: 1299
     count: 1
   - name: Mont Veyrier
     height_m: 1291
@@ -898,49 +1204,130 @@ global_countries:
   - name: Mont Baret
     height_m: 1243
     count: 1
-- name: Italy
-  flag: 🇮🇹
-  bagged: 3
-  total: 1015
+  - name: Col des contrebandiers
+    height_m: 1054
+    count: 1
+  - name: Mont Jalla
+    height_m: 635
+    count: 1
+- name: Faroe Islands
+  flag: 🇫🇴
+  bagged: 10
   summits:
-  - name: Scotoni (Cima)
-    height_m: 2874
+  - name: Spáafelli
+    height_m: 462
     count: 1
-  - name: Seekofel
-    height_m: 2810
+  - name: Spinarnir
+    height_m: 439
     count: 1
-  - name: Corni di Canzo
-    height_m: 1373
+  - name: Hesturin Hái
+    height_m: 392
     count: 1
-- name: Czech Republic
-  flag: 🇨🇿
+  - name: Eggjarklettur
+    height_m: 372
+    count: 1
+  - name: Knúkin
+    height_m: 329
+    count: 1
+  - name: Skálin
+    height_m: 286
+    count: 1
+  - name: Lambaklettur
+    height_m: 235
+    count: 1
+  - name: Kálvaskarð
+    height_m: 189
+    count: 1
+  - name: Brunabergshálsur
+    height_m: 132
+    count: 1
+  - name: Húsklond
+    height_m: 129
+    count: 1
+- name: Netherlands
+  flag: 🇳🇱
+  bagged: 7
+  summits:
+  - name: Vaalserberg
+    height_m: 323
+    count: 1
+  - name: De Observant
+    height_m: 171
+    count: 1
+  - name: Amerongse Berg
+    height_m: 69
+    count: 1
+  - name: Brederodeberg
+    height_m: 45
+    count: 3
+  - name: Koepelberg
+    height_m: 35
+    count: 3
+  - name: Starreberg
+    height_m: 30
+    count: 3
+  - name: Heuvel
+    height_m: 12
+    count: 5
+- name: Slovenia
+  flag: 🇸🇮
+  bagged: 6
+  summits:
+  - name: Golica / Kahlkogel
+    height_m: 1834
+    count: 1
+  - name: Krvavka
+    height_m: 1784
+    count: 1
+  - name: Mala Golica
+    height_m: 1646
+    count: 1
+  - name: Eckelesattel / Jekljevo sedlo
+    height_m: 1487
+    count: 1
+  - name: Sedlo Kočna / Kotschnasattel
+    height_m: 1469
+    count: 1
+  - name: Maria Elend-Sattel / Sedlo Suha
+    height_m: 1439
+    count: 1
+- name: Germany
+  flag: 🇩🇪
+  bagged: 2
+  summits:
+  - name: Großer Bunkerberg
+    height_m: 78
+    count: 1
+  - name: Kleiner Bunkerberg
+    height_m: 68
+    count: 1
+- name: Finland
+  flag: 🇫🇮
   bagged: 1
-  total: 43
   summits:
-  - name: Petřín
-    height_m: 331
+  - name: Puolalanmäki
+    height_m: 36
     count: 1
 - name: Indonesia
   flag: 🇮🇩
   bagged: 1
-  total: 55
   summits:
-  - name: Gunung Rinjani
+  - name: Mt Rinjani
     height_m: 3726
+    count: 1
+- name: Ireland
+  flag: 🇮🇪
+  bagged: 1
+  summits:
+  - name: Shielmartin Hill
+    height_m: 163
     count: 1
 - name: Malta
   flag: 🇲🇹
   bagged: 1
-  total: 1
   summits:
-  - *id091
-- name: Netherlands
-  flag: 🇳🇱
-  bagged: 1
-  total: 4
-  summits:
-  - name: Vaalserberg
-    height_m: 322
+  - name: Ta’ Dmejrek
+    height_m: 253
     count: 1
 peaks:
 - name: Bradda Hill
@@ -948,8 +1335,8 @@ peaks:
   type: Hike
   date: '2020-08-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 3992436858
   activity_name: Port Erin to Laxey
 - name: Arthur's Seat
@@ -957,8 +1344,8 @@ peaks:
   type: Run
   date: '2021-08-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 5874259663
   activity_name: Evening Hike
 - name: Húsklond
@@ -966,8 +1353,8 @@ peaks:
   type: Hike
   date: '2021-11-18'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6275550039
   activity_name: Lunch Hike
 - name: Knúkin
@@ -975,8 +1362,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Spáafelli
@@ -984,8 +1371,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Spinarnir
@@ -993,8 +1380,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Lambaklettur
@@ -1002,8 +1389,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Skálin
@@ -1011,8 +1398,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Hesturin Hái
@@ -1020,8 +1407,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Brunabergshálsur
@@ -1029,8 +1416,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Kálvaskarð
@@ -1038,8 +1425,8 @@ peaks:
   type: Hike
   date: '2021-11-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6284263835
   activity_name: Suduroy
 - name: Eggjarklettur
@@ -1047,8 +1434,8 @@ peaks:
   type: Hike
   date: '2021-11-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Faroe Islands
+  flag: 🇫🇴
   activity_id: 6288152650
   activity_name: Morning Hike
 - name: Arthur's Seat
@@ -1056,8 +1443,8 @@ peaks:
   type: Hike
   date: '2021-12-05'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 6347660920
   activity_name: Afternoon Walk
 - name: Leckhampton Hill
@@ -1065,8 +1452,8 @@ peaks:
   type: Hike
   date: '2022-02-06'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 6639986180
   activity_name: Morning Hike
 - name: Painswick Beacon
@@ -1074,8 +1461,8 @@ peaks:
   type: Ride
   date: '2022-05-22'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 7186752537
   activity_name: Afternoon Ride
 - name: Old Rag Mountain
@@ -1083,8 +1470,8 @@ peaks:
   type: Hike
   date: '2022-07-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7411660601
   activity_name: Morning Hike
 - name: Annapolis Rock
@@ -1092,8 +1479,8 @@ peaks:
   type: Hike
   date: '2022-07-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7486551118
   activity_name: Morning Hike
 - name: Federal Hill
@@ -1101,8 +1488,8 @@ peaks:
   type: Hike
   date: '2022-07-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7546266252
   activity_name: Evening Walk
 - name: Federal Hill
@@ -1110,8 +1497,8 @@ peaks:
   type: Hike
   date: '2022-08-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7595662339
   activity_name: Night Walk
 - name: Alamo Heights
@@ -1119,8 +1506,8 @@ peaks:
   type: Hike
   date: '2022-08-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7644133868
   activity_name: Morning Walk
 - name: Union Point
@@ -1128,8 +1515,8 @@ peaks:
   type: Hike
   date: '2022-08-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7655987623
   activity_name: Glacier Point, Panorama Trail, Nevada and Vernal Falls
 - name: Sentinel Dome
@@ -1137,8 +1524,8 @@ peaks:
   type: Hike
   date: '2022-08-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7655987623
   activity_name: Glacier Point, Panorama Trail, Nevada and Vernal Falls
 - name: Wawona Point
@@ -1146,8 +1533,8 @@ peaks:
   type: Hike
   date: '2022-08-18'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7663818672
   activity_name: Lunch Hike
 - name: Horsetooth Mountain
@@ -1155,8 +1542,8 @@ peaks:
   type: Hike
   date: '2022-08-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7678471573
   activity_name: Afternoon Hike
 - name: Quandary Peak
@@ -1164,8 +1551,8 @@ peaks:
   type: Hike
   date: '2022-08-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 7687842154
   activity_name: Quandary Peak - 1st 14er
 - name: Federal Hill
@@ -1173,8 +1560,8 @@ peaks:
   type: Hike
   date: '2022-11-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 8163589947
   activity_name: Lunch Walk
 - name: Pavey Ark
@@ -1182,8 +1569,8 @@ peaks:
   type: Hike
   date: '2022-12-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8202649427
   activity_name: Langdale Pikes w/ Jack's Rake for Nat's bash
 - name: Pike of Stickle
@@ -1191,8 +1578,8 @@ peaks:
   type: Hike
   date: '2022-12-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8202649427
   activity_name: Langdale Pikes w/ Jack's Rake for Nat's bash
 - name: Pike Howe
@@ -1200,8 +1587,8 @@ peaks:
   type: Hike
   date: '2022-12-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8202649427
   activity_name: Langdale Pikes w/ Jack's Rake for Nat's bash
 - name: Stow-on-the-Wold Hill
@@ -1209,8 +1596,8 @@ peaks:
   type: Hike
   date: '2023-03-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8774970066
   activity_name: Lunch Hike w Elliot
 - name: Sugar Loaf
@@ -1218,8 +1605,8 @@ peaks:
   type: Hike
   date: '2023-04-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8848245458
   activity_name: 'Beacons Traverse: Day 1'
 - name: Tor y Foel
@@ -1227,8 +1614,8 @@ peaks:
   type: Hike
   date: '2023-04-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8848245458
   activity_name: 'Beacons Traverse: Day 1'
 - name: Bwlch y Ddwyallt
@@ -1236,8 +1623,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Gwaun Cerrig Llwydion
@@ -1245,8 +1632,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Fan y Big
@@ -1254,8 +1641,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Cribyn
@@ -1263,8 +1650,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Pen y Fan
@@ -1272,8 +1659,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Corn Du
@@ -1281,8 +1668,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Fan Nedd
@@ -1290,8 +1677,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Fan Gyhirych
@@ -1299,8 +1686,8 @@ peaks:
   type: Hike
   date: '2023-04-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8861984215
   activity_name: 'Beacons Traverse: Day 2'
 - name: Fan Hir
@@ -1308,8 +1695,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Fan Brycheiniog - Trig Point
@@ -1317,8 +1704,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Fan Brycheiniog - Twr y Fan Foel
@@ -1326,8 +1713,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Fan Foel
@@ -1335,8 +1722,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Bannau Sir Gaer - Picws Du
@@ -1344,8 +1731,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Waun Lefrith
@@ -1353,8 +1740,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Garreg Las
@@ -1362,8 +1749,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Foel Fraith
@@ -1371,8 +1758,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Garreg Lwyd
@@ -1380,8 +1767,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Carn Pen-rhiw-ddu
@@ -1389,8 +1776,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Tair Carn Isaf
@@ -1398,8 +1785,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Carreg Cennen
@@ -1407,8 +1794,8 @@ peaks:
   type: Hike
   date: '2023-04-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 8862008696
   activity_name: 'Beacons Traverse: Day 3'
 - name: Bingwell Hill
@@ -1416,8 +1803,8 @@ peaks:
   type: Run
   date: '2023-05-06'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 9022504729
   activity_name: Tiverton hilly bash
 - name: Haddenham village
@@ -1425,8 +1812,8 @@ peaks:
   type: Ride
   date: '2023-06-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 9331404953
   activity_name: Hot hot hot
 - name: Bradda Hill
@@ -1434,8 +1821,8 @@ peaks:
   type: Hike
   date: '2023-07-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 9532943193
   activity_name: Lunch Hike
 - name: Trou de la Mouche
@@ -1443,8 +1830,8 @@ peaks:
   type: Hike
   date: '2023-09-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822138889
   activity_name: Up les Aravis
 - name: Pointe Percée
@@ -1452,8 +1839,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Col de l'Oulettaz
@@ -1461,8 +1848,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Pointe des Delevrets
@@ -1470,8 +1857,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Tête des Annes
@@ -1479,8 +1866,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Col des Annes
@@ -1488,8 +1875,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Mount Lachat
@@ -1497,8 +1884,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Col de Châtillon
@@ -1506,8 +1893,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Roc des Arces
@@ -1515,8 +1902,8 @@ peaks:
   type: Hike
   date: '2023-09-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9822809582
   activity_name: Matterhorn of Les Aravis
 - name: Mont Veyrier
@@ -1524,8 +1911,8 @@ peaks:
   type: Run
   date: '2023-09-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9827506234
   activity_name: Half marathon above Annecy Lac
 - name: Mont Baron
@@ -1533,8 +1920,8 @@ peaks:
   type: Run
   date: '2023-09-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9827506234
   activity_name: Half marathon above Annecy Lac
 - name: Col des contrebandiers
@@ -1542,8 +1929,8 @@ peaks:
   type: Run
   date: '2023-09-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9827506234
   activity_name: Half marathon above Annecy Lac
 - name: Mont Baret
@@ -1551,8 +1938,8 @@ peaks:
   type: Run
   date: '2023-09-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 9827506234
   activity_name: Half marathon above Annecy Lac
 - name: Lhiattee ny Beinnee
@@ -1560,8 +1947,8 @@ peaks:
   type: Run
   date: '2023-12-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 10431281471
   activity_name: Afternoon Run
 - name: Cronk ny Arrey Laa
@@ -1569,8 +1956,8 @@ peaks:
   type: Run
   date: '2023-12-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 10440590327
   activity_name: Cronk ny Arrey Laa
 - name: Lhiattee ny Beinnee
@@ -1578,8 +1965,8 @@ peaks:
   type: Run
   date: '2023-12-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 10440590327
   activity_name: Cronk ny Arrey Laa
 - name: Bradda Hill
@@ -1587,8 +1974,8 @@ peaks:
   type: Run
   date: '2023-12-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 10451357469
   activity_name: Bradda Head
 - name: South Barrule
@@ -1596,8 +1983,8 @@ peaks:
   type: Run
   date: '2023-12-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 10455090578
   activity_name: South Barrule
 - name: Cronk ny Arrey Laa
@@ -1605,8 +1992,8 @@ peaks:
   type: Run
   date: '2023-12-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 10455090578
   activity_name: South Barrule
 - name: Lhiattee ny Beinnee
@@ -1614,8 +2001,8 @@ peaks:
   type: Run
   date: '2023-12-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 10455090578
   activity_name: South Barrule
 - name: Shielmartin Hill
@@ -1623,8 +2010,8 @@ peaks:
   type: Hike
   date: '2024-01-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Ireland
+  flag: 🇮🇪
   activity_id: 10595079943
   activity_name: Howth Cliff Walk
 - name: Ta’ Dmejrek
@@ -1632,8 +2019,8 @@ peaks:
   type: Hike
   date: '2024-03-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Malta
+  flag: 🇲🇹
   activity_id: 11006042996
   activity_name: Dingli Cliffs
 - name: Pointe de la Masse
@@ -1641,8 +2028,8 @@ peaks:
   type: Ski
   date: '2024-03-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11029370668
   activity_name: Les Menuires
 - name: Saulire
@@ -1650,8 +2037,8 @@ peaks:
   type: Ski
   date: '2024-03-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11035580152
   activity_name: Les Menuires, Val Thorens, Courchevel
 - name: Vizelle
@@ -1659,8 +2046,8 @@ peaks:
   type: Ski
   date: '2024-03-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11035580152
   activity_name: Les Menuires, Val Thorens, Courchevel
 - name: 3 Marches
@@ -1668,8 +2055,8 @@ peaks:
   type: Ski
   date: '2024-03-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11042261688
   activity_name: Les Menuires - Day 3
 - name: Pointe de la Masse
@@ -1677,8 +2064,8 @@ peaks:
   type: Ski
   date: '2024-03-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11042261688
   activity_name: Les Menuires - Day 3
 - name: 3 Marches
@@ -1686,8 +2073,8 @@ peaks:
   type: Ski
   date: '2024-03-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11048853782
   activity_name: Les Menuires - Day 4
 - name: Pointe de la Masse
@@ -1695,8 +2082,8 @@ peaks:
   type: Ski
   date: '2024-03-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11048853782
   activity_name: Les Menuires - Day 4
 - name: Pointe de la Masse
@@ -1704,8 +2091,8 @@ peaks:
   type: Ski
   date: '2024-03-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 11055560799
   activity_name: Les Menuires - Day 5
 - name: Mill Mound
@@ -1713,8 +2100,8 @@ peaks:
   type: Run
   date: '2024-04-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 11266804437
   activity_name: Ely
 - name: De Observant
@@ -1722,8 +2109,8 @@ peaks:
   type: Hike
   date: '2024-05-02'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 11314919965
   activity_name: Dutch Mountain Trail - Day 1
 - name: Slieau Whallian
@@ -1731,8 +2118,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Greeba Mountain
@@ -1740,8 +2127,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Slieau Ruy
@@ -1749,8 +2136,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Lhargee Ruy
@@ -1758,8 +2145,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Colden
@@ -1767,8 +2154,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Slieau Maggle
@@ -1776,8 +2163,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Beinn-y-Phott
@@ -1785,8 +2172,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Snaefell
@@ -1794,8 +2181,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Cronk ny Arrey Laa
@@ -1803,8 +2190,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: South Barrule
@@ -1812,8 +2199,8 @@ peaks:
   type: Run
   date: '2024-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 11977823468
   activity_name: Summits of Mann
 - name: Großer Bunkerberg
@@ -1821,8 +2208,8 @@ peaks:
   type: Run
   date: '2024-08-31'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Germany
+  flag: 🇩🇪
   activity_id: 12289029241
   activity_name: Berlin
 - name: Kleiner Bunkerberg
@@ -1830,8 +2217,8 @@ peaks:
   type: Run
   date: '2024-08-31'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Germany
+  flag: 🇩🇪
   activity_id: 12289029241
   activity_name: Berlin
 - name: Forcella Sora Forno
@@ -1839,8 +2226,8 @@ peaks:
   type: Hike
   date: '2024-09-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12534324052
   activity_name: Alta Via 1 - Day 1
 - name: Croda del Becco - Seekofel
@@ -1848,8 +2235,8 @@ peaks:
   type: Hike
   date: '2024-09-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12534324052
   activity_name: Alta Via 1 - Day 1
 - name: Jú de Limo
@@ -1857,8 +2244,8 @@ peaks:
   type: Hike
   date: '2024-09-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12540096892
   activity_name: Alta Via 1 - Day 2
 - name: Jù dal'Ega
@@ -1866,8 +2253,8 @@ peaks:
   type: Hike
   date: '2024-09-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12540096892
   activity_name: Alta Via 1 - Day 2
 - name: Forca d Lago
@@ -1875,8 +2262,8 @@ peaks:
   type: Hike
   date: '2024-09-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12540096892
   activity_name: Alta Via 1 - Day 2
 - name: Forcella Lagazuoi
@@ -1884,8 +2271,8 @@ peaks:
   type: Hike
   date: '2024-09-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12540096892
   activity_name: Alta Via 1 - Day 2
 - name: Lagazuòi Piccolo
@@ -1893,8 +2280,8 @@ peaks:
   type: Hike
   date: '2024-09-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12540096892
   activity_name: Alta Via 1 - Day 2
 - name: Forcella Travenanzes
@@ -1902,8 +2289,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Falzarego Pass
@@ -1911,8 +2298,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella Averau
@@ -1920,8 +2307,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Nuvolau
@@ -1929,8 +2316,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Torre Grande
@@ -1938,8 +2325,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella Ambrizzola
@@ -1947,8 +2334,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella di Col Duro
@@ -1956,8 +2343,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella di Col Roan
@@ -1965,8 +2352,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella Roan
@@ -1974,8 +2361,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella de la Puina
@@ -1983,8 +2370,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella Forada
@@ -1992,8 +2379,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella Val d'Arcia
@@ -2001,8 +2388,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Passo Rutorto
@@ -2010,8 +2397,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Col delle Crepe
@@ -2019,8 +2406,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella Lagazuoi
@@ -2028,8 +2415,8 @@ peaks:
   type: Hike
   date: '2024-10-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12550022604
   activity_name: Alta Via 1 - Day 3
 - name: Forcella Coldai
@@ -2037,8 +2424,8 @@ peaks:
   type: Hike
   date: '2024-10-02'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12558262809
   activity_name: Alta Via 1 - Day 4
 - name: Forcella Col Negro di Coldai
@@ -2046,8 +2433,8 @@ peaks:
   type: Hike
   date: '2024-10-02'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12558262809
   activity_name: Alta Via 1 - Day 4
 - name: Cime di Col Rean
@@ -2055,8 +2442,8 @@ peaks:
   type: Hike
   date: '2024-10-02'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12558262809
   activity_name: Alta Via 1 - Day 4
 - name: Forcella di Col Rean
@@ -2064,8 +2451,8 @@ peaks:
   type: Hike
   date: '2024-10-02'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12558262809
   activity_name: Alta Via 1 - Day 4
 - name: Forcella del Camp
@@ -2073,8 +2460,8 @@ peaks:
   type: Hike
   date: '2024-10-02'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12558262809
   activity_name: Alta Via 1 - Day 4
 - name: Forcella Dagarei
@@ -2082,8 +2469,8 @@ peaks:
   type: Hike
   date: '2024-10-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12566582194
   activity_name: Alta Via 1 - Day 5
 - name: Valaraz
@@ -2091,8 +2478,8 @@ peaks:
   type: Hike
   date: '2024-10-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12566582194
   activity_name: Alta Via 1 - Day 5
 - name: Forcella Pongol
@@ -2100,8 +2487,8 @@ peaks:
   type: Hike
   date: '2024-10-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12566582194
   activity_name: Alta Via 1 - Day 5
 - name: Forcella Folega
@@ -2109,8 +2496,8 @@ peaks:
   type: Hike
   date: '2024-10-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 12566582194
   activity_name: Alta Via 1 - Day 5
 - name: South Barrule
@@ -2118,8 +2505,8 @@ peaks:
   type: Run
   date: '2024-12-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 13181312001
   activity_name: Xmas jolly
 - name: Carraghan
@@ -2127,8 +2514,8 @@ peaks:
   type: Run
   date: '2024-12-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 13218076201
   activity_name: Northern Summits
 - name: Mullagh Ouyr
@@ -2136,8 +2523,8 @@ peaks:
   type: Run
   date: '2024-12-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 13218076201
   activity_name: Northern Summits
 - name: Beinn-y-Phott
@@ -2145,8 +2532,8 @@ peaks:
   type: Run
   date: '2024-12-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 13218076201
   activity_name: Northern Summits
 - name: Snaefell
@@ -2154,8 +2541,8 @@ peaks:
   type: Run
   date: '2024-12-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 13218076201
   activity_name: Northern Summits
 - name: Lhiattee ny Beinnee
@@ -2163,8 +2550,8 @@ peaks:
   type: Run
   date: '2024-12-31'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 13231313399
   activity_name: OYD
 - name: Bradda Hill
@@ -2172,8 +2559,8 @@ peaks:
   type: Run
   date: '2025-01-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 13238660730
   activity_name: NYD
 - name: Col de la Chal
@@ -2181,8 +2568,8 @@ peaks:
   type: Ski
   date: '2025-03-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13965546785
   activity_name: 'Les Arcs Day 1: Visiting all the Arcs'
 - name: Col du Grand Renard
@@ -2190,8 +2577,8 @@ peaks:
   type: Ski
   date: '2025-03-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13965546785
   activity_name: 'Les Arcs Day 1: Visiting all the Arcs'
 - name: Roc des Verdons
@@ -2199,8 +2586,8 @@ peaks:
   type: Ski
   date: '2025-03-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13973778412
   activity_name: 'Les Arcs Day 2: No Pla(g)n(e)'
 - name: Col de la Petite Forcle
@@ -2208,8 +2595,8 @@ peaks:
   type: Ski
   date: '2025-03-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13973778412
   activity_name: 'Les Arcs Day 2: No Pla(g)n(e)'
 - name: Grande Rochette
@@ -2217,8 +2604,8 @@ peaks:
   type: Ski
   date: '2025-03-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13973778412
   activity_name: 'Les Arcs Day 2: No Pla(g)n(e)'
 - name: Col de la Grande Forcle
@@ -2226,8 +2613,8 @@ peaks:
   type: Ski
   date: '2025-03-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13973778412
   activity_name: 'Les Arcs Day 2: No Pla(g)n(e)'
 - name: Roche de Mio
@@ -2235,8 +2622,8 @@ peaks:
   type: Ski
   date: '2025-03-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13973778412
   activity_name: 'Les Arcs Day 2: No Pla(g)n(e)'
 - name: Col de la Chiaupe
@@ -2244,8 +2631,8 @@ peaks:
   type: Ski
   date: '2025-03-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13973778412
   activity_name: 'Les Arcs Day 2: No Pla(g)n(e)'
 - name: Aiguille Rouge
@@ -2253,8 +2640,8 @@ peaks:
   type: Ski
   date: '2025-03-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13982762233
   activity_name: 'Les Arcs Day 3: Bluebird'
 - name: Clocheret
@@ -2262,8 +2649,8 @@ peaks:
   type: Ski
   date: '2025-03-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13982762233
   activity_name: 'Les Arcs Day 3: Bluebird'
 - name: Col du Grand Renard
@@ -2271,8 +2658,8 @@ peaks:
   type: Ski
   date: '2025-03-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13982762233
   activity_name: 'Les Arcs Day 3: Bluebird'
 - name: L'Arpette
@@ -2280,8 +2667,8 @@ peaks:
   type: Ski
   date: '2025-03-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 13992669105
   activity_name: 'Les Arcs Day 4: I''m the best skier on the mountain'
 - name: Col de la Chal
@@ -2289,8 +2676,8 @@ peaks:
   type: Ski
   date: '2025-03-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 14002133921
   activity_name: 'Les Arcs Day 5: Springtime conditions'
 - name: Aiguille Rouge
@@ -2298,8 +2685,8 @@ peaks:
   type: Ski
   date: '2025-03-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 14002133921
   activity_name: 'Les Arcs Day 5: Springtime conditions'
 - name: L'Arpette
@@ -2307,8 +2694,8 @@ peaks:
   type: Ski
   date: '2025-03-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 14002133921
   activity_name: 'Les Arcs Day 5: Springtime conditions'
 - name: Col du Grand Renard
@@ -2316,8 +2703,8 @@ peaks:
   type: Ski
   date: '2025-03-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 14002133921
   activity_name: 'Les Arcs Day 5: Springtime conditions'
 - name: L'Arpette
@@ -2325,8 +2712,8 @@ peaks:
   type: Ski
   date: '2025-03-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 14011312379
   activity_name: 'Les Arcs Day 6: One last hurrah'
 - name: Mont Jalla
@@ -2334,8 +2721,8 @@ peaks:
   type: Hike
   date: '2025-03-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: France
+  flag: 🇫🇷
   activity_id: 14029918469
   activity_name: Lunch Walk
 - name: Mt Rinjani
@@ -2343,8 +2730,8 @@ peaks:
   type: Hike
   date: '2025-04-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Indonesia
+  flag: 🇮🇩
   activity_id: 14351074800
   activity_name: Mt Rinjani Day 2
 - name: Vaalserberg
@@ -2352,8 +2739,8 @@ peaks:
   type: Ride
   date: '2025-05-29'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 14632382135
   activity_name: 'Vennbahn Day 1: Maastricht to Monschau'
 - name: Cronk ny Arrey Laa
@@ -2361,8 +2748,8 @@ peaks:
   type: Run
   date: '2025-06-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 14734315410
   activity_name: 105' Trail
 - name: South Barrule
@@ -2370,8 +2757,8 @@ peaks:
   type: Run
   date: '2025-06-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 14734315410
   activity_name: 105' Trail
 - name: Lhiattee ny Beinnee
@@ -2379,8 +2766,8 @@ peaks:
   type: Run
   date: '2025-06-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 14734315410
   activity_name: 105' Trail
 - name: Amerongse Berg
@@ -2388,8 +2775,8 @@ peaks:
   type: Hike
   date: '2025-07-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15167675922
   activity_name: Afternoon Walk
 - name: Koepelberg
@@ -2397,8 +2784,8 @@ peaks:
   type: Run
   date: '2025-08-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15489006690
   activity_name: 155' Trail
 - name: Brederodeberg
@@ -2406,8 +2793,8 @@ peaks:
   type: Run
   date: '2025-08-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15489006690
   activity_name: 155' Trail
 - name: Starreberg
@@ -2415,8 +2802,8 @@ peaks:
   type: Run
   date: '2025-08-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15489006690
   activity_name: 155' Trail
 - name: Koepelberg
@@ -2424,8 +2811,8 @@ peaks:
   type: Run
   date: '2025-09-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15728198309
   activity_name: 165' Trail
 - name: Brederodeberg
@@ -2433,8 +2820,8 @@ peaks:
   type: Run
   date: '2025-09-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15728198309
   activity_name: 165' Trail
 - name: Starreberg
@@ -2442,8 +2829,8 @@ peaks:
   type: Run
   date: '2025-09-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15728198309
   activity_name: 165' Trail
 - name: Heuvel
@@ -2451,8 +2838,8 @@ peaks:
   type: Run
   date: '2025-09-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 15806796159
   activity_name: 60' Trail
 - name: Sedlo Kočna / Kotschnasattel
@@ -2460,8 +2847,8 @@ peaks:
   type: Run
   date: '2025-09-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Slovenia
+  flag: 🇸🇮
   activity_id: 15864954071
   activity_name: Julian Alps Sky Trail 50k
 - name: Maria Elend-Sattel / Sedlo Suha
@@ -2469,8 +2856,8 @@ peaks:
   type: Run
   date: '2025-09-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Slovenia
+  flag: 🇸🇮
   activity_id: 15864954071
   activity_name: Julian Alps Sky Trail 50k
 - name: Mala Golica
@@ -2478,8 +2865,8 @@ peaks:
   type: Run
   date: '2025-09-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Slovenia
+  flag: 🇸🇮
   activity_id: 15864954071
   activity_name: Julian Alps Sky Trail 50k
 - name: Krvavka
@@ -2487,8 +2874,8 @@ peaks:
   type: Run
   date: '2025-09-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Slovenia
+  flag: 🇸🇮
   activity_id: 15864954071
   activity_name: Julian Alps Sky Trail 50k
 - name: Golica / Kahlkogel
@@ -2496,8 +2883,8 @@ peaks:
   type: Run
   date: '2025-09-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Slovenia
+  flag: 🇸🇮
   activity_id: 15864954071
   activity_name: Julian Alps Sky Trail 50k
 - name: Eckelesattel / Jekljevo sedlo
@@ -2505,8 +2892,8 @@ peaks:
   type: Run
   date: '2025-09-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Slovenia
+  flag: 🇸🇮
   activity_id: 15864954071
   activity_name: Julian Alps Sky Trail 50k
 - name: Ben Alder
@@ -2514,8 +2901,8 @@ peaks:
   type: Hike
   date: '2025-09-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923058573
   activity_name: Ben Alder
 - name: Sron Bealach Beithe
@@ -2523,8 +2910,8 @@ peaks:
   type: Hike
   date: '2025-09-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923058573
   activity_name: Ben Alder
 - name: Sron Coire na h-Iolaire
@@ -2532,8 +2919,8 @@ peaks:
   type: Hike
   date: '2025-09-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923058573
   activity_name: Ben Alder
 - name: Beinn Bheoil
@@ -2541,8 +2928,8 @@ peaks:
   type: Hike
   date: '2025-09-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923058573
   activity_name: Ben Alder
 - name: Sgor Iutharn
@@ -2550,8 +2937,8 @@ peaks:
   type: Hike
   date: '2025-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923065781
   activity_name: Aonach Beag
 - name: Aonach Beag
@@ -2559,8 +2946,8 @@ peaks:
   type: Hike
   date: '2025-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923065781
   activity_name: Aonach Beag
 - name: Beinn Eibhinn
@@ -2568,8 +2955,8 @@ peaks:
   type: Hike
   date: '2025-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923065781
   activity_name: Aonach Beag
 - name: Geal-charn
@@ -2577,8 +2964,8 @@ peaks:
   type: Hike
   date: '2025-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923065781
   activity_name: Aonach Beag
 - name: Diollaid a' Chairn
@@ -2586,8 +2973,8 @@ peaks:
   type: Hike
   date: '2025-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923065781
   activity_name: Aonach Beag
 - name: Carn Dearg
@@ -2595,8 +2982,8 @@ peaks:
   type: Hike
   date: '2025-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15923065781
   activity_name: Aonach Beag
 - name: Beinn Alligin - Tom na Gruagaich
@@ -2604,8 +2991,8 @@ peaks:
   type: Hike
   date: '2025-09-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15943283022
   activity_name: Beinn Alligin
 - name: Sgurr Mor West Top
@@ -2613,8 +3000,8 @@ peaks:
   type: Hike
   date: '2025-09-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15943283022
   activity_name: Beinn Alligin
 - name: Beinn Alligin - Sgurr Mor
@@ -2622,8 +3009,8 @@ peaks:
   type: Hike
   date: '2025-09-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15943283022
   activity_name: Beinn Alligin
 - name: Na Rathanan
@@ -2631,8 +3018,8 @@ peaks:
   type: Hike
   date: '2025-09-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15943283022
   activity_name: Beinn Alligin
 - name: Na Rathanan East Top
@@ -2640,8 +3027,8 @@ peaks:
   type: Hike
   date: '2025-09-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15943283022
   activity_name: Beinn Alligin
 - name: Na Rathanan Far East Top
@@ -2649,8 +3036,8 @@ peaks:
   type: Hike
   date: '2025-09-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 15943283022
   activity_name: Beinn Alligin
 - name: Koepelberg
@@ -2658,8 +3045,8 @@ peaks:
   type: Hike
   date: '2025-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 16105537518
   activity_name: 3 hills
 - name: Brederodeberg
@@ -2667,8 +3054,8 @@ peaks:
   type: Hike
   date: '2025-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 16105537518
   activity_name: 3 hills
 - name: Starreberg
@@ -2676,8 +3063,8 @@ peaks:
   type: Hike
   date: '2025-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 16105537518
   activity_name: 3 hills
 - name: 老人峰
@@ -2685,8 +3072,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: Celestial Capital Peak (Tiandu Peak)
@@ -2694,8 +3081,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: 耕云峰
@@ -2703,8 +3090,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: 玉屏峰
@@ -2712,8 +3099,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: 莲蕊峰
@@ -2721,8 +3108,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: Aoyu Fish Peak
@@ -2730,8 +3117,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: Bright Summit Peak
@@ -2739,8 +3126,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: 平天矼
@@ -2748,8 +3135,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16422386801
   activity_name: Huangshan / Yellow mountains
 - name: 贡阳山
@@ -2757,8 +3144,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16432970582
   activity_name: Tour of Huangshan Summits
 - name: Bright Summit Peak
@@ -2766,8 +3153,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16432970582
   activity_name: Tour of Huangshan Summits
 - name: Alchemy Peak
@@ -2775,8 +3162,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16432970582
   activity_name: Tour of Huangshan Summits
 - name: 平天矼
@@ -2784,8 +3171,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16432970582
   activity_name: Tour of Huangshan Summits
 - name: Aoyu Fish Peak
@@ -2793,8 +3180,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16432970582
   activity_name: Tour of Huangshan Summits
 - name: 莲蕊峰
@@ -2802,8 +3189,8 @@ peaks:
   type: Hike
   date: '2025-11-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16432970582
   activity_name: Tour of Huangshan Summits
 - name: 蜡烛峰
@@ -2811,8 +3198,8 @@ peaks:
   type: Hike
   date: '2025-11-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16453600240
   activity_name: Jiuhuashan / Nine Glorious Mountains
 - name: Mount Jiuhua
@@ -2820,8 +3207,8 @@ peaks:
   type: Hike
   date: '2025-11-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16453600240
   activity_name: Jiuhuashan / Nine Glorious Mountains
 - name: Tiantai
@@ -2829,8 +3216,8 @@ peaks:
   type: Hike
   date: '2025-11-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16453600240
   activity_name: Jiuhuashan / Nine Glorious Mountains
 - name: 莲台峰
@@ -2838,8 +3225,8 @@ peaks:
   type: Hike
   date: '2025-11-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16453600240
   activity_name: Jiuhuashan / Nine Glorious Mountains
 - name: 大花台峰
@@ -2847,8 +3234,8 @@ peaks:
   type: Hike
   date: '2025-11-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16453600240
   activity_name: Jiuhuashan / Nine Glorious Mountains
 - name: 插霄峰
@@ -2856,8 +3243,8 @@ peaks:
   type: Hike
   date: '2025-11-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: China
+  flag: 🇨🇳
   activity_id: 16453600240
   activity_name: Jiuhuashan / Nine Glorious Mountains
 - name: Heuvel
@@ -2865,8 +3252,8 @@ peaks:
   type: Run
   date: '2025-11-22'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 16532738876
   activity_name: Heuveltraining
 - name: Primrose Hill
@@ -2874,8 +3261,8 @@ peaks:
   type: Hike
   date: '2025-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 16594434952
   activity_name: Evening Walk
 - name: Simonside
@@ -2883,8 +3270,8 @@ peaks:
   type: Hike
   date: '2025-12-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 16637724613
   activity_name: Simonside Crag
 - name: Dove Crag
@@ -2892,8 +3279,8 @@ peaks:
   type: Hike
   date: '2025-12-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 16637724613
   activity_name: Simonside Crag
 - name: Bradda Hill
@@ -2901,8 +3288,8 @@ peaks:
   type: Run
   date: '2025-12-20'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16795147004
   activity_name: 45'T - Fleshwick both sides
 - name: North Barrule
@@ -2910,8 +3297,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Beinn Rein
@@ -2919,8 +3306,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Clagh Ouyr
@@ -2928,8 +3315,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Snaefell
@@ -2937,8 +3324,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Beinn-y-Phott
@@ -2946,8 +3333,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Carraghan
@@ -2955,8 +3342,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Colden
@@ -2964,8 +3351,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Slieau Ruy
@@ -2973,8 +3360,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Greeba Mountain
@@ -2982,8 +3369,8 @@ peaks:
   type: Run
   date: '2025-12-21'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16802908697
   activity_name: 240'T - Ramsey to St Johns
 - name: Cronk ny Arrey Laa
@@ -2991,8 +3378,8 @@ peaks:
   type: Run
   date: '2025-12-22'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16810718186
   activity_name: 65'T - CNAL + LNB
 - name: Lhiattee ny Beinnee
@@ -3000,8 +3387,8 @@ peaks:
   type: Run
   date: '2025-12-22'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16810718186
   activity_name: 65'T - CNAL + LNB
 - name: South Barrule
@@ -3009,8 +3396,8 @@ peaks:
   type: Run
   date: '2025-12-23'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16819644353
   activity_name: 65'T - South Barrule
 - name: Corrins Hill
@@ -3027,8 +3414,8 @@ peaks:
   type: Run
   date: '2025-12-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16854407764
   activity_name: 70'T - BH+LNB
 - name: Lhiattee ny Beinnee
@@ -3036,8 +3423,8 @@ peaks:
   type: Run
   date: '2025-12-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16854407764
   activity_name: 70'T - BH+LNB
 - name: Cronk ny Arrey Laa
@@ -3045,8 +3432,8 @@ peaks:
   type: Run
   date: '2025-12-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16863330390
   activity_name: 135'T - SB,CNAL,LNB,BH
 - name: South Barrule
@@ -3054,8 +3441,8 @@ peaks:
   type: Run
   date: '2025-12-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16863330390
   activity_name: 135'T - SB,CNAL,LNB,BH
 - name: Lhiattee ny Beinnee
@@ -3063,8 +3450,8 @@ peaks:
   type: Run
   date: '2025-12-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16863330390
   activity_name: 135'T - SB,CNAL,LNB,BH
 - name: Bradda Hill
@@ -3072,8 +3459,8 @@ peaks:
   type: Run
   date: '2025-12-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 16863330390
   activity_name: 135'T - SB,CNAL,LNB,BH
 - name: Primrose Hill
@@ -3081,8 +3468,8 @@ peaks:
   type: Run
   date: '2025-12-30'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 16885813348
   activity_name: 50' D1
 - name: Parliament Hill
@@ -3090,8 +3477,8 @@ peaks:
   type: Hike
   date: '2025-12-31'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 16896770653
   activity_name: Hampstead Heath
 - name: Highgate
@@ -3099,8 +3486,8 @@ peaks:
   type: Hike
   date: '2026-01-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 16902729027
   activity_name: Heath and Highgate
 - name: Highgate Hill
@@ -3108,8 +3495,8 @@ peaks:
   type: Hike
   date: '2026-01-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 16902729027
   activity_name: Heath and Highgate
 - name: Heuvel
@@ -3117,8 +3504,8 @@ peaks:
   type: Run
   date: '2026-01-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 16971551242
   activity_name: 75' T - Snow training!
 - name: Heuvel
@@ -3126,8 +3513,8 @@ peaks:
   type: Run
   date: '2026-01-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 17000226070
   activity_name: Boscross
 - name: Puolalanmäki
@@ -3135,8 +3522,8 @@ peaks:
   type: Hike
   date: '2026-03-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Finland
+  flag: 🇫🇮
   activity_id: 17637598936
   activity_name: Turku
 - name: North Barrule
@@ -3144,8 +3531,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Beinn Rein
@@ -3153,8 +3540,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Clagh Ouyr
@@ -3162,8 +3549,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Snaefell
@@ -3171,8 +3558,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Beinn-y-Phott
@@ -3180,8 +3567,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Carraghan
@@ -3189,8 +3576,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Colden
@@ -3198,8 +3585,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Slieau Ruy
@@ -3207,8 +3594,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Greeba Mountain
@@ -3216,8 +3603,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Slieau Whallian
@@ -3225,8 +3612,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: South Barrule
@@ -3234,8 +3621,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Cronk ny Arrey Laa
@@ -3243,8 +3630,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Lhiattee ny Beinnee
@@ -3252,8 +3639,8 @@ peaks:
   type: Run
   date: '2026-04-04'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 17975254176
   activity_name: Manx Mountain Marathon
 - name: Colle del Ghisallo
@@ -3261,8 +3648,8 @@ peaks:
   type: Run
   date: '2026-05-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 18451408785
   activity_name: UTLac Como 30k
 - name: Monte Castel di Leves
@@ -3270,8 +3657,8 @@ peaks:
   type: Run
   date: '2026-05-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 18451408785
   activity_name: UTLac Como 30k
 - name: Sella di Osigo
@@ -3279,8 +3666,8 @@ peaks:
   type: Run
   date: '2026-05-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 18451408785
   activity_name: UTLac Como 30k
 - name: Bocchetta di Moregge
@@ -3288,8 +3675,8 @@ peaks:
   type: Run
   date: '2026-05-10'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Italy
+  flag: 🇮🇹
   activity_id: 18451408785
   activity_name: UTLac Como 30k
 - name: Heuvel
@@ -3297,8 +3684,8 @@ peaks:
   type: Run
   date: '2026-06-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Netherlands
+  flag: 🇳🇱
   activity_id: 19053609305
   activity_name: 60' Hill / Heat Training
 - name: Red Butte
@@ -3306,8 +3693,8 @@ peaks:
   type: Hike
   date: '2026-07-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 19144125125
   activity_name: Torrey Pines to La Jolla
 - name: Bertha Peak
@@ -3315,8 +3702,8 @@ peaks:
   type: Hike
   date: '2026-07-08'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 19236606545
   activity_name: Big Bear, Little Hike
 - name: Icehouse Saddle
@@ -3324,8 +3711,8 @@ peaks:
   type: Hike
   date: '2026-07-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 19250220205
   activity_name: Cucamonga Ascent Fest
 - name: Timber Mountain
@@ -3333,8 +3720,8 @@ peaks:
   type: Hike
   date: '2026-07-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 19250220205
   activity_name: Cucamonga Ascent Fest
 - name: Telegraph Peak
@@ -3342,8 +3729,8 @@ peaks:
   type: Hike
   date: '2026-07-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 19250220205
   activity_name: Cucamonga Ascent Fest
 - name: Cucamonga Peak
@@ -3351,8 +3738,8 @@ peaks:
   type: Hike
   date: '2026-07-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 19250220205
   activity_name: Cucamonga Ascent Fest
 - name: Bighorn Peak
@@ -3360,8 +3747,8 @@ peaks:
   type: Hike
   date: '2026-07-09'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United States
+  flag: 🇺🇸
   activity_id: 19250220205
   activity_name: Cucamonga Ascent Fest
 - name: Mt. Tsurugi
@@ -3369,8 +3756,8 @@ peaks:
   type: Hike
   date: '2026-07-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19276308261
   activity_name: Kita Alps Traverse - Day 1
 - name: Mt. Mae-Tsurugi
@@ -3378,8 +3765,8 @@ peaks:
   type: Hike
   date: '2026-07-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19276308261
   activity_name: Kita Alps Traverse - Day 1
 - name: Mt. Masago
@@ -3387,8 +3774,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Mount Fuji-no-Oritate
@@ -3396,8 +3783,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Mt. Tate
@@ -3405,8 +3792,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Oyama
@@ -3414,8 +3801,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Mt. Shishi
@@ -3423,8 +3810,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Zara Pass
@@ -3432,8 +3819,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Mt. Tonbi
@@ -3441,8 +3828,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Mt. Ecchuzawa
@@ -3450,8 +3837,8 @@ peaks:
   type: Hike
   date: '2026-07-12'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19302606339
   activity_name: Kita Alps Traverse - Day 2
 - name: Mayama
@@ -3459,8 +3846,8 @@ peaks:
   type: Hike
   date: '2026-07-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19304142300
   activity_name: Kita Alps Traverse - Day 3
 - name: Mt. Kita-Yakushi
@@ -3468,8 +3855,8 @@ peaks:
   type: Hike
   date: '2026-07-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19304142300
   activity_name: Kita Alps Traverse - Day 3
 - name: Mt. Yakushi
@@ -3477,8 +3864,8 @@ peaks:
   type: Hike
   date: '2026-07-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19304142300
   activity_name: Kita Alps Traverse - Day 3
 - name: Mt. Taro
@@ -3486,8 +3873,8 @@ peaks:
   type: Hike
   date: '2026-07-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19304142300
   activity_name: Kita Alps Traverse - Day 3
 - name: Mt. Kitanomata
@@ -3495,8 +3882,8 @@ peaks:
   type: Hike
   date: '2026-07-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19304142300
   activity_name: Kita Alps Traverse - Day 3
 - name: Mt. Akagi
@@ -3504,8 +3891,8 @@ peaks:
   type: Hike
   date: '2026-07-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19304142300
   activity_name: Kita Alps Traverse - Day 3
 - name: Mt. Kurobegoro
@@ -3513,8 +3900,8 @@ peaks:
   type: Hike
   date: '2026-07-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19304142300
   activity_name: Kita Alps Traverse - Day 3
 - name: Mt. Washiba
@@ -3522,8 +3909,8 @@ peaks:
   type: Hike
   date: '2026-07-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19318490639
   activity_name: Kita Alps Traverse - Day 4
 - name: Mt. Mitsumatarenge
@@ -3531,8 +3918,8 @@ peaks:
   type: Hike
   date: '2026-07-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19318490639
   activity_name: Kita Alps Traverse - Day 4
 - name: Mt. Sugoroku
@@ -3540,8 +3927,8 @@ peaks:
   type: Hike
   date: '2026-07-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19318490639
   activity_name: Kita Alps Traverse - Day 4
 - name: Mt. Momisawa
@@ -3549,8 +3936,8 @@ peaks:
   type: Hike
   date: '2026-07-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19318490639
   activity_name: Kita Alps Traverse - Day 4
 - name: Mount Yari
@@ -3558,8 +3945,8 @@ peaks:
   type: Hike
   date: '2026-07-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19318490639
   activity_name: Kita Alps Traverse - Day 4
 - name: Mt. Ohbami
@@ -3567,8 +3954,8 @@ peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mount Naka
@@ -3576,8 +3963,8 @@ peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mount Minami
@@ -3585,8 +3972,8 @@ peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mount Kita-Hotaka
@@ -3594,8 +3981,8 @@ peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mount Karasawa
@@ -3603,8 +3990,8 @@ peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mount Okuhotaka
@@ -3612,8 +3999,8 @@ peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mount Mae-Hotaka
@@ -3621,8 +4008,8 @@ peaks:
   type: Hike
   date: '2026-07-15'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19332729498
   activity_name: Kita Alps Traverse - Day 5
 - name: Mt. Karamatsu
@@ -3630,8 +4017,8 @@ peaks:
   type: Hike
   date: '2026-07-19'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19373153706
   activity_name: Hakuba Happo Hike
 - name: Mt. Omuro
@@ -3639,8 +4026,8 @@ peaks:
   type: Hike
   date: '2026-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19452553080
   activity_name: Omoru
 - name: Nishina Pass
@@ -3648,8 +4035,8 @@ peaks:
   type: Ride
   date: '2026-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19469488703
   activity_name: Izu Peninsula - Day 2
 - name: 猫越岳
@@ -3657,8 +4044,8 @@ peaks:
   type: Run
   date: '2026-07-25'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19466095452
   activity_name: Mid-bike peak bagging run
 - name: Hangetsu-san
@@ -3666,8 +4053,8 @@ peaks:
   type: Hike
   date: '2026-08-01'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19550097214
   activity_name: Mid-bike hike
 - name: Kusushidake Peak
@@ -3675,8 +4062,8 @@ peaks:
   type: Hike
   date: '2026-08-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19593361636
   activity_name: Mt Fuji
 - name: Joujugatake Peak
@@ -3684,8 +4071,8 @@ peaks:
   type: Hike
   date: '2026-08-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19593361636
   activity_name: Mt Fuji
 - name: Asahidake Peak
@@ -3693,8 +4080,8 @@ peaks:
   type: Hike
   date: '2026-08-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19593361636
   activity_name: Mt Fuji
 - name: Sengendake
@@ -3702,8 +4089,8 @@ peaks:
   type: Hike
   date: '2026-08-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19593361636
   activity_name: Mt Fuji
 - name: Mishimagatake Peak
@@ -3711,8 +4098,8 @@ peaks:
   type: Hike
   date: '2026-08-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19593361636
   activity_name: Mt Fuji
 - name: Kengamine - Mt Fuji
@@ -3720,8 +4107,8 @@ peaks:
   type: Hike
   date: '2026-08-03'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19593361636
   activity_name: Mt Fuji
 - name: Atagoyama
@@ -3729,8 +4116,8 @@ peaks:
   type: Hike
   date: '2026-08-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Japan
+  flag: 🇯🇵
   activity_id: 19635669870
   activity_name: Lunch Walk
 - name: Clagh Ouyr
@@ -3738,8 +4125,8 @@ peaks:
   type: Run
   date: '2026-09-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 20159559060
   activity_name: Spirit of Axnfell 🥈
 - name: Slieau Lhean
@@ -3747,8 +4134,8 @@ peaks:
   type: Run
   date: '2026-09-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 20159559060
   activity_name: Spirit of Axnfell 🥈
 - name: Mullagh Ouyr
@@ -3756,8 +4143,8 @@ peaks:
   type: Run
   date: '2026-09-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 20159559060
   activity_name: Spirit of Axnfell 🥈
 - name: Colden
@@ -3765,8 +4152,8 @@ peaks:
   type: Run
   date: '2026-09-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 20159559060
   activity_name: Spirit of Axnfell 🥈
 - name: Carraghan
@@ -3774,8 +4161,8 @@ peaks:
   type: Run
   date: '2026-09-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 20159559060
   activity_name: Spirit of Axnfell 🥈
 - name: Beinn-y-Phott
@@ -3783,8 +4170,8 @@ peaks:
   type: Run
   date: '2026-09-13'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 20159559060
   activity_name: Spirit of Axnfell 🥈
 - name: Whitechapel
@@ -3792,8 +4179,8 @@ peaks:
   type: Ride
   date: '2026-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20307511582
   activity_name: Commute
 - name: Chancery Lane/Holborn
@@ -3801,8 +4188,8 @@ peaks:
   type: Ride
   date: '2026-09-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20307511582
   activity_name: Commute
 - name: Caerketton Hill
@@ -3810,8 +4197,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Allermuir Hill
@@ -3819,8 +4206,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Fala Knowe
@@ -3828,8 +4215,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Castlelaw Hill
@@ -3837,8 +4224,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Turnhouse Hill
@@ -3846,8 +4233,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Carnethy Hill
@@ -3855,8 +4242,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Scald Law
@@ -3864,8 +4251,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: East Kip
@@ -3873,8 +4260,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: West Kip
@@ -3882,8 +4269,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Green Cleugh
@@ -3891,8 +4278,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Bell's Hill
@@ -3900,8 +4287,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Maiden's Cleugh
@@ -3909,8 +4296,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Phantom's Cleugh
@@ -3918,8 +4305,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Capelaw Hill
@@ -3927,8 +4314,8 @@ peaks:
   type: Run
   date: '2026-10-11'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20542170787
   activity_name: Carnethy Skyloop
 - name: Whitechapel
@@ -3936,8 +4323,8 @@ peaks:
   type: Ride
   date: '2026-10-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20621361951
   activity_name: Afternoon Ride
 - name: Whitechapel
@@ -3945,8 +4332,8 @@ peaks:
   type: Ride
   date: '2026-10-17'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20627077892
   activity_name: Night Ride
 - name: Box Hill
@@ -3954,8 +4341,8 @@ peaks:
   type: Ride
   date: '2026-10-18'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20636897979
   activity_name: Surrey Hills
 - name: Chancery Lane/Holborn
@@ -3963,8 +4350,8 @@ peaks:
   type: Hike
   date: '2026-11-06'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20886016238
   activity_name: Evening Walk
 - name: King Henry VIII Mound
@@ -3972,8 +4359,8 @@ peaks:
   type: Hike
   date: '2026-11-07'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20896480347
   activity_name: Richmond Park
 - name: Pole Hill
@@ -3981,8 +4368,8 @@ peaks:
   type: Run
   date: '2026-11-14'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 20985159251
   activity_name: 125' D1 - towpath flow state
 - name: Skelgill Bank
@@ -3990,8 +4377,8 @@ peaks:
   type: Hike
   date: '2026-11-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21144708378
   activity_name: Newlands Horseshoe
 - name: Cat Bells
@@ -3999,8 +4386,8 @@ peaks:
   type: Hike
   date: '2026-11-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21144708378
   activity_name: Newlands Horseshoe
 - name: High Spy North Top
@@ -4008,8 +4395,8 @@ peaks:
   type: Hike
   date: '2026-11-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21144708378
   activity_name: Newlands Horseshoe
 - name: High Spy
@@ -4017,8 +4404,8 @@ peaks:
   type: Hike
   date: '2026-11-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21144708378
   activity_name: Newlands Horseshoe
 - name: Dale Head
@@ -4026,8 +4413,8 @@ peaks:
   type: Hike
   date: '2026-11-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21144708378
   activity_name: Newlands Horseshoe
 - name: Hindscarth
@@ -4035,8 +4422,8 @@ peaks:
   type: Hike
   date: '2026-11-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21144708378
   activity_name: Newlands Horseshoe
 - name: Robinson
@@ -4044,8 +4431,8 @@ peaks:
   type: Hike
   date: '2026-11-27'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21144708378
   activity_name: Newlands Horseshoe
 - name: Seat How (Thornthwaite)
@@ -4053,8 +4440,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Ullister Hill
@@ -4062,8 +4449,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Barf
@@ -4071,8 +4458,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Lord's Seat
@@ -4080,8 +4467,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Broom Fell
@@ -4089,8 +4476,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Broom Fell (Wainwright Cairn)
@@ -4098,8 +4485,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Widow Hause
@@ -4107,8 +4494,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Graystones (Wainwright)
@@ -4116,8 +4503,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Graystones (Birkett)
@@ -4125,8 +4512,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Whinlatter
@@ -4134,8 +4521,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Whinlatter Top
@@ -4143,8 +4530,8 @@ peaks:
   type: Hike
   date: '2026-11-28'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: United Kingdom
+  flag: 🇬🇧
   activity_id: 21155289761
   activity_name: Barf
 - name: Mull Hill
@@ -4152,8 +4539,8 @@ peaks:
   type: Run
   date: '2026-12-22'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21432404862
   activity_name: Trail Part 2
 - name: Cronk ny Arrey Laa
@@ -4161,8 +4548,8 @@ peaks:
   type: Run
   date: '2026-12-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21457523173
   activity_name: 70' Trail
 - name: Lhiattee ny Beinnee
@@ -4170,8 +4557,8 @@ peaks:
   type: Run
   date: '2026-12-24'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21457523173
   activity_name: 70' Trail
 - name: Bradda Hill
@@ -4179,8 +4566,8 @@ peaks:
   type: Run
   date: '2026-12-26'
   location_city: null
-  location_country: null
-  flag: null
+  location_country: Isle of Man
+  flag: 🇮🇲
   activity_id: 21471059828
   activity_name: 60' Fleshwick + Bradda
 elevation:
