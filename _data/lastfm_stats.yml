@@ -34,6 +34,22 @@ top_artists:
   - name: twisted teens
     playcount: 505
     url: https://www.last.fm/music/twisted+teens
+  1month:
+  - name: Death Cab for Cutie
+    playcount: 164
+    url: https://www.last.fm/music/Death+Cab+for+Cutie
+  - name: Sufjan Stevens
+    playcount: 161
+    url: https://www.last.fm/music/Sufjan+Stevens
+  - name: Everything Everything
+    playcount: 144
+    url: https://www.last.fm/music/Everything+Everything
+  - name: Greg Freeman
+    playcount: 121
+    url: https://www.last.fm/music/Greg+Freeman
+  - name: Pinegrove
+    playcount: 119
+    url: https://www.last.fm/music/Pinegrove
 top_albums:
   overall:
   - name: Get to Heaven (Deluxe)
@@ -87,6 +103,32 @@ top_albums:
     playcount: 342
     url: https://www.last.fm/music/Jos%C3%A9+Gonz%C3%A1lez/Against+the+Dying+of+the+Light
     image: https://lastfm-img.freetls.fastly.net/i/u/300x300/6e1289d7cc571133f73d64c524403d16.jpg
+  1month:
+  - name: Transatlanticism
+    artist: Death Cab for Cutie
+    playcount: 163
+    url: https://www.last.fm/music/Death+Cab+for+Cutie/Transatlanticism
+    image: https://lastfm-img.freetls.fastly.net/i/u/300x300/1dbfd75d7b8941edbde5e1b58948f9c4.png
+  - name: Cardinal
+    artist: Pinegrove
+    playcount: 95
+    url: https://www.last.fm/music/Pinegrove/Cardinal
+    image: https://lastfm-img.freetls.fastly.net/i/u/300x300/c6629582f276e80e1255fccfdafc734e.jpg
+  - name: Rubber God
+    artist: Everything Everything
+    playcount: 71
+    url: https://www.last.fm/music/Everything+Everything/Rubber+God
+    image: https://lastfm-img.freetls.fastly.net/i/u/300x300/5c55088d23f612c025293f2932c8163b.jpg
+  - name: All Set The Bone
+    artist: Greg Freeman
+    playcount: 62
+    url: https://www.last.fm/music/Greg+Freeman/All+Set+The+Bone
+    image: https://lastfm-img.freetls.fastly.net/i/u/300x300/a436a7c743375dc29f9210460427517d.jpg
+  - name: Against the Dying of the Light
+    artist: José González
+    playcount: 59
+    url: https://www.last.fm/music/Jos%C3%A9+Gonz%C3%A1lez/Against+the+Dying+of+the+Light
+    image: https://lastfm-img.freetls.fastly.net/i/u/300x300/6e1289d7cc571133f73d64c524403d16.jpg
 top_tracks:
   overall:
   - name: Duet
@@ -130,6 +172,27 @@ top_tracks:
     artist: Sufjan Stevens
     playcount: 64
     url: https://www.last.fm/music/Sufjan+Stevens/_/The+Predatory+Wasp+of+the+Palisades+Is+Out+to+Get+Us!
+  1month:
+  - name: Rubber God
+    artist: Everything Everything
+    playcount: 88
+    url: https://www.last.fm/music/Everything+Everything/_/Rubber+God
+  - name: Blop
+    artist: Elf Traps
+    playcount: 57
+    url: https://www.last.fm/music/Elf+Traps/_/Blop
+  - name: Flashover
+    artist: Klaxons
+    playcount: 46
+    url: https://www.last.fm/music/Klaxons/_/Flashover
+  - name: Poison Pop
+    artist: Everything Everything
+    playcount: 33
+    url: https://www.last.fm/music/Everything+Everything/_/Poison+Pop
+  - name: Expo '86
+    artist: Death Cab for Cutie
+    playcount: 26
+    url: https://www.last.fm/music/Death+Cab+for+Cutie/_/Expo+%2786
 scrobbles_by_year:
   '2018':
     Other: 13239
