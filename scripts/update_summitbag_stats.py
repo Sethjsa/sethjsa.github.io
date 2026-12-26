@@ -81,10 +81,10 @@ DOBIH_LISTS = [
 # Per-country DoBIH breakdown (codes match DoBIH Country column; "ES" border
 # hills count in both England and Scotland).
 DOBIH_COUNTRIES = [
-    ("E", "England"),
-    ("S", "Scotland"),
-    ("W", "Wales"),
-    ("M", "Isle of Man"),
+    ("E", "England", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"),
+    ("S", "Scotland", "🏴󠁧󠁢󠁳󠁣󠁴󠁿"),
+    ("W", "Wales", "🏴󠁧󠁢󠁷󠁬󠁳󠁿"),
+    ("M", "Isle of Man", "🇮🇲"),
 ]
 
 # Global peak lists from scripts/data/global_peaks.csv (code, display name,
@@ -598,18 +598,23 @@ def compute_dobih_coverage(activities):
 
     def build_groups(spec, totals, bagged_map):
         groups = []
-        for code, label in spec:
+        for item in spec:
+            code, label = item[0], item[1]
+            flag = item[2] if len(item) > 2 else None
             summits = sorted(bagged_map.get(code, []), key=lambda s: (-s["height_m"], s["name"]))
             total = totals.get(code, 0)
             if summits and total > 0:
-                groups.append({
+                entry = {
                     "code": code,
                     "name": label,
                     "bagged": len(summits),
                     "total": total,
                     "pct": round(len(summits) / total * 100, 1),
                     "summits": summits,
-                })
+                }
+                if flag:
+                    entry["flag"] = flag
+                groups.append(entry)
         groups.sort(key=lambda r: (r["pct"], r["bagged"]), reverse=True)
         return groups
 
@@ -880,6 +885,10 @@ def save_state(state):
 
     hill_lists, country_hills = compute_dobih_coverage(state["activities"].values())
     global_lists, global_countries = compute_global_coverage(state["activities"].values(), peaks_sorted)
+    all_countries = sorted(
+        country_hills + global_countries,
+        key=lambda r: (-r["bagged"], r["name"]),
+    )
 
     # Most-climbed peaks across all non-lift-assisted ascents
     climb_tally = collections.Counter()
@@ -911,9 +920,8 @@ def save_state(state):
         "top_peaks": top_peaks,
         "most_climbed": most_climbed,
         "hill_lists": hill_lists,
-        "country_hills": country_hills,
         "global_lists": global_lists,
-        "global_countries": global_countries,
+        "summits_by_country": all_countries,
         "peaks": peaks_sorted,
         "elevation": elevation,
         "total_elevation_m": round(total_elevation_m),

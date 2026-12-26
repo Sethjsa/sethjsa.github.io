@@ -148,7 +148,7 @@ hill_lists:
     name: Carraghan
     height_m: 500
     count: 4
-  - &id058
+  - &id070
     name: Mullagh Ouyr
     height_m: 491
     count: 2
@@ -160,15 +160,15 @@ hill_lists:
     name: South Barrule
     height_m: 483
     count: 7
-  - &id059
+  - &id071
     name: Slieau Ruy
     height_m: 479
     count: 3
-  - &id060
+  - &id072
     name: Slieau Lhean
     height_m: 469
     count: 1
-  - &id061
+  - &id073
     name: Carn Gerjoil
     height_m: 445
     count: 1
@@ -176,7 +176,7 @@ hill_lists:
     name: Cronk ny Arrey Laa
     height_m: 439
     count: 8
-  - &id062
+  - &id074
     name: Slieau Maggle
     height_m: 427
     count: 1
@@ -184,7 +184,7 @@ hill_lists:
     name: Slieau Whallian
     height_m: 333
     count: 2
-  - &id063
+  - &id075
     name: Lhiattee ny Beinnee
     height_m: 301
     count: 10
@@ -196,7 +196,7 @@ hill_lists:
     name: Mull Hill
     height_m: 169
     count: 1
-  - &id064
+  - &id076
     name: Corrins Hill
     height_m: 150
     count: 1
@@ -254,7 +254,7 @@ hill_lists:
     name: Cat Bells [Catbells]
     height_m: 451
     count: 1
-  - &id073
+  - &id066
     name: Graystones [Graystones North Top]
     height_m: 450
     count: 1
@@ -356,7 +356,7 @@ hill_lists:
     name: Pen y Fan
     height_m: 886
     count: 1
-  - &id065
+  - &id077
     name: Corn Du
     height_m: 872
     count: 1
@@ -372,7 +372,7 @@ hill_lists:
     name: Fan Hir
     height_m: 760
     count: 1
-  - &id067
+  - &id079
     name: Bwlch y Ddwyallt [Gwaun Cerrig Llwydion]
     height_m: 754
     count: 1
@@ -388,13 +388,13 @@ hill_lists:
     name: Fan Gyhirych
     height_m: 726
     count: 1
-  - &id068
+  - &id080
     name: Fan y Big
     height_m: 717
     count: 1
   - *id005
   - *id006
-  - &id069
+  - &id081
     name: Waun Lefrith
     height_m: 676
     count: 1
@@ -407,7 +407,7 @@ hill_lists:
     name: Garreg Las [Twyn-Swnd]
     height_m: 634
     count: 1
-  - &id071
+  - &id064
     name: High Spy North Top
     height_m: 634
     count: 1
@@ -439,14 +439,14 @@ hill_lists:
     count: 1
   - *id009
   - *id010
-  - &id072
+  - &id065
     name: Seat How (Thornthwaite)
     height_m: 495
     count: 1
   - *id011
   - *id013
   - *id012
-  - &id074
+  - &id067
     name: Skelgill Bank
     height_m: 338
     count: 1
@@ -494,7 +494,7 @@ hill_lists:
     count: 1
   - *id025
   - *id026
-  - &id070
+  - &id082
     name: Carn Pen-rhiw-ddu
     height_m: 531
     count: 1
@@ -508,7 +508,7 @@ hill_lists:
   pct: 1.8
   summits:
   - *id014
-  - &id066
+  - &id078
     name: Fan Foel
     height_m: 781
     count: 1
@@ -526,11 +526,11 @@ hill_lists:
   - *id035
   - *id036
   - *id037
-  - &id077
+  - &id058
     name: Creag Ghorm a' Bhealaich
     height_m: 1030
     count: 1
-  - &id078
+  - &id059
     name: Sgor Iutharn
     height_m: 1028
     count: 1
@@ -540,15 +540,15 @@ hill_lists:
   - *id041
   - *id042
   - *id043
-  - &id079
+  - &id060
     name: Sron Coire na h-Iolaire
     height_m: 956
     count: 1
-  - &id080
+  - &id061
     name: Creag Dubh
     height_m: 947
     count: 1
-  - &id081
+  - &id062
     name: Diollaid a' Chairn
     height_m: 924
     count: 1
@@ -644,7 +644,7 @@ hill_lists:
   - *id022
   - *id047
   - *id053
-  - &id082
+  - &id063
     name: Carnethy Hill
     height_m: 573
     count: 1
@@ -657,123 +657,16 @@ hill_lists:
   - *id049
   - *id056
   - *id057
-  - &id075
+  - &id068
     name: Birdlip Hill
     height_m: 300
     count: 1
-  - &id076
+  - &id069
     name: Bingwell Hill
     height_m: 237
     count: 1
   - *id050
   - *id051
-country_hills:
-- code: M
-  name: Isle of Man
-  bagged: 19
-  total: 54
-  pct: 35.2
-  summits:
-  - *id045
-  - *id023
-  - *id024
-  - *id025
-  - *id026
-  - *id029
-  - *id058
-  - *id055
-  - *id049
-  - *id059
-  - *id060
-  - *id061
-  - *id056
-  - *id062
-  - *id057
-  - *id063
-  - *id050
-  - *id051
-  - *id064
-- code: W
-  name: Wales
-  bagged: 18
-  total: 660
-  pct: 2.7
-  summits:
-  - *id014
-  - *id065
-  - *id015
-  - *id016
-  - *id066
-  - *id017
-  - *id067
-  - *id018
-  - *id019
-  - *id068
-  - *id069
-  - *id020
-  - *id021
-  - *id022
-  - *id046
-  - *id047
-  - *id048
-  - *id070
-- code: E
-  name: England
-  bagged: 21
-  total: 1189
-  pct: 1.8
-  summits:
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - *id005
-  - *id006
-  - *id007
-  - *id071
-  - *id008
-  - *id027
-  - *id028
-  - *id009
-  - *id010
-  - *id072
-  - *id011
-  - *id013
-  - *id012
-  - *id073
-  - *id074
-  - *id075
-  - *id076
-- code: S
-  name: Scotland
-  bagged: 24
-  total: 3404
-  pct: 0.7
-  summits:
-  - *id030
-  - *id031
-  - *id032
-  - *id033
-  - *id034
-  - *id035
-  - *id036
-  - *id037
-  - *id077
-  - *id078
-  - *id038
-  - *id039
-  - *id040
-  - *id041
-  - *id042
-  - *id043
-  - *id079
-  - *id080
-  - *id081
-  - *id044
-  - *id052
-  - *id053
-  - *id082
-  - *id054
 global_lists:
 - code: JP100
   name: Japan 100 Famous
@@ -832,7 +725,7 @@ global_lists:
   - name: Quandary Peak
     height_m: 4348
     count: 1
-global_countries:
+summits_by_country:
 - name: Japan
   flag: 🇯🇵
   bagged: 41
@@ -1066,6 +959,116 @@ global_countries:
   - name: Sella di Osigo
     height_m: 494
     count: 1
+- code: S
+  name: Scotland
+  bagged: 24
+  total: 3404
+  pct: 0.7
+  summits:
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id058
+  - *id059
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id060
+  - *id061
+  - *id062
+  - *id044
+  - *id052
+  - *id053
+  - *id063
+  - *id054
+  flag: 🏴󠁧󠁢󠁳󠁣󠁴󠁿
+- code: E
+  name: England
+  bagged: 21
+  total: 1189
+  pct: 1.8
+  summits:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id064
+  - *id008
+  - *id027
+  - *id028
+  - *id009
+  - *id010
+  - *id065
+  - *id011
+  - *id013
+  - *id012
+  - *id066
+  - *id067
+  - *id068
+  - *id069
+  flag: 🏴󠁧󠁢󠁥󠁮󠁧󠁿
+- code: M
+  name: Isle of Man
+  bagged: 19
+  total: 54
+  pct: 35.2
+  summits:
+  - *id045
+  - *id023
+  - *id024
+  - *id025
+  - *id026
+  - *id029
+  - *id070
+  - *id055
+  - *id049
+  - *id071
+  - *id072
+  - *id073
+  - *id056
+  - *id074
+  - *id057
+  - *id075
+  - *id050
+  - *id051
+  - *id076
+  flag: 🇮🇲
+- code: W
+  name: Wales
+  bagged: 18
+  total: 660
+  pct: 2.7
+  summits:
+  - *id014
+  - *id077
+  - *id015
+  - *id016
+  - *id078
+  - *id017
+  - *id079
+  - *id018
+  - *id019
+  - *id080
+  - *id081
+  - *id020
+  - *id021
+  - *id022
+  - *id046
+  - *id047
+  - *id048
+  - *id082
+  flag: 🏴󠁧󠁢󠁷󠁬󠁳󠁿
 - name: China
   flag: 🇨🇳
   bagged: 16

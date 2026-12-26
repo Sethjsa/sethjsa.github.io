@@ -1,5 +1,5 @@
 {% assign sb = site.data.summitbag_stats %}
-{% if sb.hill_lists.size > 0 or sb.country_hills.size > 0 or sb.global_lists.size > 0 or sb.global_countries.size > 0 %}
+{% if sb.hill_lists.size > 0 or sb.global_lists.size > 0 or sb.summits_by_country.size > 0 %}
 <div class="widget-box uk-summits-viz">
   {% if sb.hill_lists and sb.hill_lists.size > 0 %}
     <p class="lb-section-title">UK &amp; Isle of Man lists</p>
@@ -12,27 +12,6 @@
           </summary>
           <ul class="hill-group-summits">
             {% for s in hl.summits %}
-              <li>
-                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
-              </li>
-            {% endfor %}
-          </ul>
-        </details>
-      {% endfor %}
-    </div>
-  {% endif %}
-
-  {% if sb.country_hills and sb.country_hills.size > 0 %}
-    <p class="lb-section-title">UK by country</p>
-    <div class="hill-groups-grid">
-      {% for c in sb.country_hills %}
-        <details class="hill-group">
-          <summary>
-            <span class="hill-group-name">{{ c.name }}</span>
-            <span class="hill-group-count">{{ c.bagged }}/{{ c.total }} <span class="peak-date">({{ c.pct }}%)</span></span>
-          </summary>
-          <ul class="hill-group-summits">
-            {% for s in c.summits %}
               <li>
                 {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
               </li>
@@ -64,17 +43,19 @@
     </div>
   {% endif %}
 
-  {% if sb.global_countries and sb.global_countries.size > 0 %}
-    <p class="lb-section-title">Worldwide by country</p>
+  {% if sb.summits_by_country and sb.summits_by_country.size > 0 %}
+    <p class="lb-section-title">By country</p>
     <div class="hill-groups-grid">
-      {% for gc in sb.global_countries %}
+      {% for c in sb.summits_by_country %}
         <details class="hill-group">
           <summary>
-            <span class="hill-group-name">{% if gc.flag %}{{ gc.flag }} {% endif %}{{ gc.name }}</span>
-            <span class="hill-group-count">{{ gc.bagged }}</span>
+            <span class="hill-group-name">{% if c.flag %}{{ c.flag }} {% endif %}{{ c.name }}</span>
+            <span class="hill-group-count">
+              {% if c.total %}{{ c.bagged }}/{{ c.total }} <span class="peak-date">({{ c.pct }}%)</span>{% else %}{{ c.bagged }}{% endif %}
+            </span>
           </summary>
           <ul class="hill-group-summits">
-            {% for s in gc.summits %}
+            {% for s in c.summits %}
               <li>
                 {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
               </li>
