@@ -208,10 +208,13 @@ def main():
 
     top_artists_overall = get_top_artists("overall")
     top_artists_12month = get_top_artists("12month")
+    top_artists_1month = get_top_artists("1month")
     top_albums_overall = get_top_albums("overall")
     top_albums_12month = get_top_albums("12month")
+    top_albums_1month = get_top_albums("1month")
     top_tracks_overall = get_top_tracks("overall")
     top_tracks_12month = get_top_tracks("12month")
+    top_tracks_1month = get_top_tracks("1month")
 
     scrobbles_by_year, chart_artists = build_scrobbles_by_year(user_info)
     recent_albums_list = recent_albums(limit=15)
@@ -222,14 +225,17 @@ def main():
         "top_artists": {
             "overall": [fmt_artist(a) for a in top_artists_overall],
             "12month": [fmt_artist(a) for a in top_artists_12month],
+            "1month": [fmt_artist(a) for a in top_artists_1month],
         },
         "top_albums": {
             "overall": [fmt_album(a) for a in top_albums_overall],
             "12month": [fmt_album(a) for a in top_albums_12month],
+            "1month": [fmt_album(a) for a in top_albums_1month],
         },
         "top_tracks": {
             "overall": [fmt_track(t) for t in top_tracks_overall],
             "12month": [fmt_track(t) for t in top_tracks_12month],
+            "1month": [fmt_track(t) for t in top_tracks_1month],
         },
         "scrobbles_by_year": scrobbles_by_year,
         "chart_artists": chart_artists,
