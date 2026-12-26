@@ -469,7 +469,19 @@ table.peaks-table td.peaks-summit-cell {
   white-space: nowrap;
 }
 
-/* static top-peaks box */
+/* static top-peaks & most-climbed boxes */
+.top-peaks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  margin-top: 0.8em;
+}
+
+.top-peaks-row .top-peaks-box {
+  flex: 1 1 260px;
+  margin-top: 0;
+}
+
 .top-peaks-box {
   margin-top: 0.8em;
   padding: 0.6em 0.8em;
@@ -501,6 +513,13 @@ table.peaks-table td.peaks-summit-cell {
 .top-peaks-box .peak-date {
   color: #999;
   font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.peak-count {
+  color: #888;
+  font-size: 0.88em;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 

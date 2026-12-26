@@ -1,8 +1,8 @@
 {% assign sb = site.data.summitbag_stats %}
-{% if sb.hill_lists.size > 0 or sb.country_hills.size > 0 %}
+{% if sb.hill_lists.size > 0 or sb.country_hills.size > 0 or sb.global_lists.size > 0 or sb.global_countries.size > 0 %}
 <div class="widget-box uk-summits-viz">
   {% if sb.hill_lists and sb.hill_lists.size > 0 %}
-    <p class="lb-section-title">Hill lists</p>
+    <p class="lb-section-title">UK &amp; Isle of Man lists</p>
     <div class="hill-groups-grid">
       {% for hl in sb.hill_lists %}
         <details class="hill-group">
@@ -12,7 +12,9 @@
           </summary>
           <ul class="hill-group-summits">
             {% for s in hl.summits %}
-              <li>{{ s.name }} <span class="peak-height">&ndash; {{ s.height_m }}m</span></li>
+              <li>
+                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
+              </li>
             {% endfor %}
           </ul>
         </details>
@@ -21,7 +23,7 @@
   {% endif %}
 
   {% if sb.country_hills and sb.country_hills.size > 0 %}
-    <p class="lb-section-title">By country</p>
+    <p class="lb-section-title">UK by country</p>
     <div class="hill-groups-grid">
       {% for c in sb.country_hills %}
         <details class="hill-group">
@@ -31,7 +33,51 @@
           </summary>
           <ul class="hill-group-summits">
             {% for s in c.summits %}
-              <li>{{ s.name }} <span class="peak-height">&ndash; {{ s.height_m }}m</span></li>
+              <li>
+                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if sb.global_lists and sb.global_lists.size > 0 %}
+    <p class="lb-section-title">Global lists</p>
+    <div class="hill-groups-grid">
+      {% for gl in sb.global_lists %}
+        <details class="hill-group">
+          <summary>
+            <span class="hill-group-name">{{ gl.name }}</span>
+            <span class="hill-group-count">{{ gl.bagged }}/{{ gl.total }} <span class="peak-date">({{ gl.pct }}%)</span></span>
+          </summary>
+          <ul class="hill-group-summits">
+            {% for s in gl.summits %}
+              <li>
+                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if sb.global_countries and sb.global_countries.size > 0 %}
+    <p class="lb-section-title">Worldwide by country</p>
+    <div class="hill-groups-grid">
+      {% for gc in sb.global_countries %}
+        <details class="hill-group">
+          <summary>
+            <span class="hill-group-name">{% if gc.flag %}{{ gc.flag }} {% endif %}{{ gc.name }}</span>
+            <span class="hill-group-count">{{ gc.bagged }}</span>
+          </summary>
+          <ul class="hill-group-summits">
+            {% for s in gc.summits %}
+              <li>
+                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
+              </li>
             {% endfor %}
           </ul>
         </details>
@@ -40,7 +86,7 @@
   {% endif %}
 
   <p style="font-size:0.75em; color:#999; margin:0.5em 0 0;">
-    matched against <a href="https://www.hills-database.co.uk/" target="_blank" rel="noopener">DoBIH</a> v18.6 &middot; updated {{ sb.last_updated }}
+    matched against <a href="https://www.hills-database.co.uk/" target="_blank" rel="noopener">DoBIH</a> v18.6 &amp; <a href="https://github.com/open-peaks/data" target="_blank" rel="noopener">Open Peaks</a> &middot; updated {{ sb.last_updated }}
   </p>
 </div>
 {% endif %}

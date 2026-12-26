@@ -15,18 +15,37 @@
     </table>
   </div>
 
-  {% if sb.top_peaks and sb.top_peaks.size > 0 %}
-    <div class="top-peaks-box">
-      <p class="top-peaks-title">Highest summits</p>
-      <ol>
-        {% for p in sb.top_peaks %}
-          <li>
-            {% if p.flag %}{{ p.flag }} {% endif %}{{ p.name }}
-            <span class="peak-height">&ndash; {{ p.height_m }}m</span>
-            <span class="peak-date">({{ p.date | date: "%-d.%-m.%y" }})</span>
-          </li>
-        {% endfor %}
-      </ol>
+  {% if sb.top_peaks.size > 0 or sb.most_climbed.size > 0 %}
+    <div class="top-peaks-row">
+      {% if sb.top_peaks and sb.top_peaks.size > 0 %}
+        <div class="top-peaks-box">
+          <p class="top-peaks-title">Highest summits</p>
+          <ol>
+            {% for p in sb.top_peaks %}
+              <li>
+                {% if p.flag %}{{ p.flag }} {% endif %}{{ p.name }}
+                <span class="peak-height">&ndash; {{ p.height_m }}m</span>
+                <span class="peak-date">({{ p.date | date: "%-d.%-m.%y" }})</span>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+
+      {% if sb.most_climbed and sb.most_climbed.size > 0 %}
+        <div class="top-peaks-box">
+          <p class="top-peaks-title">Most climbed</p>
+          <ol>
+            {% for p in sb.most_climbed %}
+              <li>
+                {% if p.flag %}{{ p.flag }} {% endif %}{{ p.name }}
+                <span class="peak-height">&ndash; {{ p.height_m }}m</span>
+                <span class="peak-count">&times;{{ p.count }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      {% endif %}
     </div>
   {% endif %}
 

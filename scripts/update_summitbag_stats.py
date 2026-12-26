@@ -51,6 +51,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = REPO_ROOT / "_data" / "summitbag_stats.yml"
 ACTIVITIES_FILE = REPO_ROOT / "_data" / "summitbag_activities.json"
 DOBIH_FILE = REPO_ROOT / "scripts" / "data" / "dobih_hills.csv"
+GLOBAL_PEAKS_FILE = REPO_ROOT / "scripts" / "data" / "global_peaks.csv"
 
 # Ordered list of British & Irish hill lists to report coverage for (codes
 # match DoBIH v18.6 classification columns; "Manx" is synthetic for all DoBIH
@@ -84,6 +85,15 @@ DOBIH_COUNTRIES = [
     ("W", "Wales"),
     ("M", "Isle of Man"),
 ]
+
+# Global peak lists from scripts/data/global_peaks.csv (code, display name,
+# canonical total if known else None to use CSV count).
+GLOBAL_LISTS = [
+    ("JP100", "Japan 100 Famous", 100),
+    ("CO14", "Colorado 14ers", 58),
+    ("CHP", "Country Highpoints", None),
+]
+GLOBAL_MATCH_RADIUS_M = 250.0
 
 # Outdoor human-powered/land activity types eligible for hill-bagging matches
 # (excludes indoor/virtual activities and lift-served downhill skiing).
@@ -403,9 +413,66 @@ def _point_to_segment_m(plat, plng, lat1, lng1, lat2, lng2):
     return math.hypot(cx, cy)
 
 
+def _match_activities_to_hills(activities, grid, radius_m, bbox=None):
+    """Return Counter of hill_id -> number of distinct outdoor activities whose
+    summary polyline passes within `radius_m` of the hill."""
+    counts = collections.Counter()
+    lat_pad = radius_m / 111320.0 + 0.001
+    lng_pad = lat_pad * 2.0
+    for a in activities:
+        st = a.get("sport_type") or a.get("type")
+        if st not in DOBIH_ACTIVITY_TYPES:
+            continue
+        poly = a.get("map_summary_polyline")
+        if not poly:
+            continue
+        pts = _decode_polyline(poly)
+        if not pts:
+            continue
+        if bbox is not None:
+            min_lat, max_lat, min_lng, max_lng = bbox
+            lats = [p[0] for p in pts]
+            lngs = [p[1] for p in pts]
+            if max(lats) < min_lat or min(lats) > max_lat or max(lngs) < min_lng or min(lngs) > max_lng:
+                continue
+        cells = set()
+        for lat, lng in pts:
+            gx, gy = int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05))
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    cells.add((gx + dx, gy + dy))
+        matched_this_activity = set()
+        for cell in cells:
+            for hill in grid.get(cell, ()):
+                hid = hill["id"]
+                if hid in matched_this_activity:
+                    continue
+                hlat, hlng = hill["lat"], hill["lng"]
+                for i in range(len(pts)):
+                    lat1, lng1 = pts[i]
+                    if i + 1 < len(pts):
+                        lat2, lng2 = pts[i + 1]
+                        if (
+                            min(lat1, lat2) - lat_pad <= hlat <= max(lat1, lat2) + lat_pad
+                            and min(lng1, lng2) - lng_pad <= hlng <= max(lng1, lng2) + lng_pad
+                        ):
+                            if _point_to_segment_m(hlat, hlng, lat1, lng1, lat2, lng2) <= radius_m:
+                                matched_this_activity.add(hid)
+                                break
+                    else:
+                        if abs(lat1 - hlat) < lat_pad and abs(lng1 - hlng) < lng_pad:
+                            if _point_to_segment_m(hlat, hlng, lat1, lng1, lat1, lng1) <= radius_m:
+                                matched_this_activity.add(hid)
+                                break
+        for hid in matched_this_activity:
+            counts[hid] += 1
+    return counts
+
+
 def compute_dobih_coverage(activities):
     """Match outdoor activity polylines against the compact DoBIH hill CSV and
-    return (hill_lists, country_hills) with bagged summit names and heights."""
+    return (hill_lists, country_hills) with bagged summit names, heights, and
+    repeat climb counts."""
     if not DOBIH_FILE.exists():
         return [], []
 
@@ -439,56 +506,16 @@ def compute_dobih_coverage(activities):
                 country_totals[c] += 1
             grid[(int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05)))].append(hill)
 
-    bagged_ids = set()
-    for a in activities:
-        st = a.get("sport_type") or a.get("type")
-        if st not in DOBIH_ACTIVITY_TYPES:
-            continue
-        poly = a.get("map_summary_polyline")
-        if not poly:
-            continue
-        pts = _decode_polyline(poly)
-        if not pts:
-            continue
-        lats = [p[0] for p in pts]
-        lngs = [p[1] for p in pts]
-        # Quick UK & Ireland bounding-box reject
-        if max(lats) < 49.0 or min(lats) > 61.5 or max(lngs) < -11.0 or min(lngs) > 2.5:
-            continue
-        cells = set()
-        for lat, lng in pts:
-            gx, gy = int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05))
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    cells.add((gx + dx, gy + dy))
-        for cell in cells:
-            for hill in grid.get(cell, ()):
-                hid = hill["id"]
-                if hid in bagged_ids:
-                    continue
-                hlat, hlng = hill["lat"], hill["lng"]
-                for i in range(len(pts)):
-                    lat1, lng1 = pts[i]
-                    if i + 1 < len(pts):
-                        lat2, lng2 = pts[i + 1]
-                        if (
-                            min(lat1, lat2) - 0.003 <= hlat <= max(lat1, lat2) + 0.003
-                            and min(lng1, lng2) - 0.005 <= hlng <= max(lng1, lng2) + 0.005
-                        ):
-                            if _point_to_segment_m(hlat, hlng, lat1, lng1, lat2, lng2) <= DOBIH_MATCH_RADIUS_M:
-                                bagged_ids.add(hid)
-                                break
-                    else:
-                        if abs(lat1 - hlat) < 0.003 and abs(lng1 - hlng) < 0.005:
-                            if _point_to_segment_m(hlat, hlng, lat1, lng1, lat1, lng1) <= DOBIH_MATCH_RADIUS_M:
-                                bagged_ids.add(hid)
-                                break
+    climb_counts = _match_activities_to_hills(
+        activities, grid, DOBIH_MATCH_RADIUS_M, bbox=(49.0, 61.5, -11.0, 2.5)
+    )
 
     bagged_by_list = collections.defaultdict(list)
     bagged_by_country = collections.defaultdict(list)
     for hill in hills:
-        if hill["id"] in bagged_ids:
-            entry = {"name": hill["name"], "height_m": hill["height_m"]}
+        cnt = climb_counts.get(hill["id"], 0)
+        if cnt > 0:
+            entry = {"name": hill["name"], "height_m": hill["height_m"], "count": cnt}
             for c in hill["codes"]:
                 bagged_by_list[c].append(entry)
             for c in hill["countries"]:
@@ -515,6 +542,82 @@ def compute_dobih_coverage(activities):
         build_groups(DOBIH_LISTS, list_totals, bagged_by_list),
         build_groups(DOBIH_COUNTRIES, country_totals, bagged_by_country),
     )
+
+
+def compute_global_coverage(activities):
+    """Match outdoor activity polylines against scripts/data/global_peaks.csv
+    (Open Peaks + Wikidata lists) and return (global_lists, global_countries)."""
+    if not GLOBAL_PEAKS_FILE.exists():
+        return [], []
+
+    peaks = []
+    list_totals = collections.Counter()
+    country_totals = collections.Counter()
+    grid = collections.defaultdict(list)
+    with open(GLOBAL_PEAKS_FILE, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            lat = float(row["lat"])
+            lng = float(row["lng"])
+            height_m = round(float(row["metres"])) if row.get("metres") else 0
+            country = row.get("country", "")
+            codes = [c for c in row["lists"].split(",") if c]
+            pk = {
+                "id": row["id"],
+                "name": row["name"],
+                "height_m": height_m,
+                "lat": lat,
+                "lng": lng,
+                "country": country,
+                "codes": codes,
+            }
+            peaks.append(pk)
+            for c in codes:
+                list_totals[c] += 1
+            if country:
+                country_totals[country] += 1
+            grid[(int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05)))].append(pk)
+
+    climb_counts = _match_activities_to_hills(activities, grid, GLOBAL_MATCH_RADIUS_M)
+
+    bagged_by_list = collections.defaultdict(list)
+    bagged_by_country = collections.defaultdict(list)
+    for pk in peaks:
+        cnt = climb_counts.get(pk["id"], 0)
+        if cnt > 0:
+            entry = {"name": pk["name"], "height_m": pk["height_m"], "count": cnt}
+            for c in pk["codes"]:
+                bagged_by_list[c].append(entry)
+            if pk["country"]:
+                bagged_by_country[pk["country"]].append(entry)
+
+    global_lists = []
+    for code, label, canonical_total in GLOBAL_LISTS:
+        summits = sorted(bagged_by_list.get(code, []), key=lambda s: (-s["height_m"], s["name"]))
+        total = canonical_total or list_totals.get(code, 0)
+        if summits and total > 0:
+            global_lists.append({
+                "code": code,
+                "name": label,
+                "bagged": len(summits),
+                "total": total,
+                "pct": round(len(summits) / total * 100, 1),
+                "summits": summits,
+            })
+    global_lists.sort(key=lambda r: (r["pct"], r["bagged"]), reverse=True)
+
+    global_countries = []
+    for country, summits in bagged_by_country.items():
+        summits_sorted = sorted(summits, key=lambda s: (-s["height_m"], s["name"]))
+        total = country_totals.get(country, 0)
+        global_countries.append({
+            "name": country,
+            "flag": flag_for_country(country),
+            "bagged": len(summits_sorted),
+            "total": total,
+            "summits": summits_sorted,
+        })
+    global_countries.sort(key=lambda r: (-r["bagged"], r["name"]))
+    return global_lists, global_countries
 
 
 def save_state(state):
@@ -614,6 +717,27 @@ def save_state(state):
     distance_totals_km = {k: round(v) for k, v in distance_totals_km.items()}
 
     hill_lists, country_hills = compute_dobih_coverage(state["activities"].values())
+    global_lists, global_countries = compute_global_coverage(state["activities"].values())
+
+    # Most-climbed peaks across all non-lift-assisted ascents
+    climb_tally = collections.Counter()
+    peak_meta = {}
+    for p in peaks_sorted:
+        if p.get("type") == "Ski":
+            continue
+        key = (p["name"], p["height_m"])
+        climb_tally[key] += 1
+        peak_meta[key] = p
+    most_climbed = [
+        {
+            "name": name,
+            "height_m": height_m,
+            "count": cnt,
+            "flag": peak_meta[(name, height_m)].get("flag"),
+        }
+        for (name, height_m), cnt in climb_tally.most_common()
+        if cnt > 1
+    ][:5]
 
     out = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -623,8 +747,11 @@ def save_state(state):
         "peak_count": len(peaks_sorted),
         "latest_peaks": latest_peaks,
         "top_peaks": top_peaks,
+        "most_climbed": most_climbed,
         "hill_lists": hill_lists,
         "country_hills": country_hills,
+        "global_lists": global_lists,
+        "global_countries": global_countries,
         "peaks": peaks_sorted,
         "elevation": elevation,
         "total_elevation_m": round(total_elevation_m),
