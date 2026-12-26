@@ -805,6 +805,24 @@ global_lists:
   - name: Mount Kurobegorō
     height_m: 2840
     count: 1
+- code: CHP
+  name: Country Highpoints
+  bagged: 4
+  total: 189
+  pct: 2.1
+  summits:
+  - name: Fuji-san
+    height_m: 3776
+    count: 1
+  - name: Snaefell
+    height_m: 621
+    count: 4
+  - name: Vaalserberg
+    height_m: 323
+    count: 1
+  - name: Ta' Dmejrek
+    height_m: 253
+    count: 1
 - code: CO14
   name: Colorado 14ers
   bagged: 1
@@ -813,18 +831,6 @@ global_lists:
   summits:
   - name: Quandary Peak
     height_m: 4348
-    count: 1
-- code: CHP
-  name: Country Highpoints
-  bagged: 2
-  total: 188
-  pct: 1.1
-  summits:
-  - name: Fuji-san
-    height_m: 3776
-    count: 1
-  - name: Ta' Dmejrek
-    height_m: 253
     count: 1
 global_countries:
 - name: Japan

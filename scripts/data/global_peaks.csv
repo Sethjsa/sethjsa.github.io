@@ -97,7 +97,6 @@ G4973,Buurgplaatz,559,50.16194,6.02361,Luxembourg,CHP
 G4979,Golem Korab,2764,41.79028,20.54667,Macedonia,CHP
 G4987,Velika Rudoka,2658,41.91836,20.77641,Macedonia,CHP
 G4988,Bălănești Hill,430,47.22058,28.09431,Moldova,CHP
-G5001,Mount Scenery,870,17.63542,-63.23736,Netherlands,CHP
 G5092,Galdhøpiggen,2469,61.63619,8.31297,Norway,CHP
 G5465,Rysy,2499,49.17944,20.08806,Poland,CHP
 G5478,Montanha Do Pico,2351,38.46861,-28.39917,Portugal,CHP
@@ -335,3 +334,5 @@ JP97,Mount Sobo,0,32.82806,131.34694,Japan,JP100
 JP98,Mount Tsurugi (Tokushima),0,33.85361,134.09417,Japan,JP100
 JP99,Mount Azuma,0,37.7347,140.2464,Japan,JP100
 JP100,Utsukushigahara,0,36.2256,138.1072,Japan,JP100
+HP_NL,Vaalserberg,323,50.75472,6.02083,Netherlands,CHP
+HP_IM,Snaefell,621,54.26361,-4.46167,Isle of Man,CHP
