@@ -33,7 +33,10 @@ Usage:
 import io
 import json
 import math
+import os
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -51,6 +54,7 @@ MAP_FILE = REPO_ROOT / "images" / "squadrats_map.png"
 
 SHARE_HASH = "4a769afeb9f9"
 API_BASE = f"https://www.statshunters.com/share/{SHARE_HASH}/api"
+STATSHUNTERS_API_BASE = "https://www.statshunters.com/api"
 ZOOM = 14
 COUNTRIES_URL = "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries.geojson"
 USER_AGENT = "sethjsa.github.io stats script (+https://sethjsa.github.io)"
@@ -452,22 +456,65 @@ def render_map_overlay(tiles, pad=1):
     img.save(MAP_FILE)
 
 
-def main():
+def fetch_tiles_via_api_key(api_key):
+    """Fetch exact explorer tiles, max square, and max cluster directly from
+    StatsHunters using the user's personal API code (Settings -> API code).
+    Never includes the key in raised error messages."""
+    url = f"{STATSHUNTERS_API_BASE}/{urllib.parse.quote(api_key, safe='')}/tiles"
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     try:
-        activities = fetch_all_pages("activities")
-        lines = fetch_all_pages("activities/lines")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"StatsHunters API returned HTTP {e.code}") from None
     except Exception as e:
-        print(f"Failed to fetch StatsHunters data ({e!r}) - leaving existing data alone", file=sys.stderr)
-        return
+        raise RuntimeError(f"StatsHunters API request failed ({type(e).__name__})") from None
 
-    tile_counts = collect_visited_tiles(activities, lines)
-    visited = set(tile_counts.keys())
+    if not isinstance(data.get("tiles"), list) or not data.get("square"):
+        raise RuntimeError("StatsHunters API returned an unexpected payload format")
+    return data
 
-    if not visited:
-        print("No visited tiles found - leaving existing data alone", file=sys.stderr)
-        return
 
-    stats, components = compute_tile_stats(tile_counts)
+def main():
+    api_key = os.environ.get("STATSHUNTERS_API_KEY", "").strip()
+    if api_key:
+        try:
+            data = fetch_tiles_via_api_key(api_key)
+        except Exception as e:
+            print(f"Failed to fetch StatsHunters API data ({e}) - leaving existing data alone", file=sys.stderr)
+            return
+
+        visited = {(int(t["x"]), int(t["y"])) for t in data["tiles"]}
+        if not visited:
+            print("No visited tiles found - leaving existing data alone", file=sys.stderr)
+            return
+
+        components = connected_components(visited)
+        sq = data["square"]
+        cluster = data.get("cluster") or []
+        stats = {
+            "total_tiles": len(visited),
+            "max_square": int(sq["x2"]) - int(sq["x1"]) + 1 if "x1" in sq and "x2" in sq else max_square(visited),
+            "max_cluster_tiles": len(cluster) if cluster else (len(components[0]) if components else 0),
+            "max_connected_row": max_run(visited, group_key=lambda t: t[1], run_key=lambda t: t[0]),
+            "max_connected_column": max_run(visited, group_key=lambda t: t[0], run_key=lambda t: t[1]),
+        }
+    else:
+        try:
+            activities = fetch_all_pages("activities")
+            lines = fetch_all_pages("activities/lines")
+        except Exception as e:
+            print(f"Failed to fetch StatsHunters data ({e!r}) - leaving existing data alone", file=sys.stderr)
+            return
+
+        tile_counts = collect_visited_tiles(activities, lines)
+        visited = set(tile_counts.keys())
+
+        if not visited:
+            print("No visited tiles found - leaving existing data alone", file=sys.stderr)
+            return
+
+        stats, components = compute_tile_stats(tile_counts)
     countries = fetch_country_polygons()
     country_completion, visited_by_country = compute_country_completion(visited, countries)
 

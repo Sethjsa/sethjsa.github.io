@@ -23,6 +23,8 @@ jobs:
       - run: pip install pyyaml Pillow shapely
 
       - name: Compute explorer-tile stats
+        env:
+          STATSHUNTERS_API_KEY: ${{ secrets.STATSHUNTERS_API_KEY }}
         run: python scripts/update_squadrats_stats.py
 
       - name: Commit updated stats

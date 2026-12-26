@@ -50,6 +50,50 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = REPO_ROOT / "_data" / "summitbag_stats.yml"
 ACTIVITIES_FILE = REPO_ROOT / "_data" / "summitbag_activities.json"
+DOBIH_FILE = REPO_ROOT / "scripts" / "data" / "dobih_hills.csv"
+
+# Ordered list of British & Irish hill lists to report coverage for (codes
+# match DoBIH v18.6 classification columns; "Manx" is synthetic for all DoBIH
+# hills on the Isle of Man, Country == "M"). Only lists with >= 1 bagged hill
+# are emitted to summitbag_stats.yml.
+DOBIH_LISTS = [
+    ("M", "Munros"),
+    ("C", "Corbetts"),
+    ("G", "Grahams"),
+    ("D", "Donalds"),
+    ("W", "Wainwrights"),
+    ("WO", "Wainwright Outlying Fells"),
+    ("B", "Birketts"),
+    ("Hew", "Hewitts"),
+    ("N", "Nuttalls"),
+    ("Manx", "Manx Hills"),
+    ("Ma", "Marilyns"),
+    ("Hu", "Humps"),
+    ("Sim", "Simms"),
+    ("E", "Ethels"),
+    ("Dew", "Deweys"),
+    ("Fel", "Fellrangers"),
+    ("CoH", "County Tops"),
+]
+
+# Per-country DoBIH breakdown (codes match DoBIH Country column; "ES" border
+# hills count in both England and Scotland).
+DOBIH_COUNTRIES = [
+    ("E", "England"),
+    ("S", "Scotland"),
+    ("W", "Wales"),
+    ("M", "Isle of Man"),
+]
+
+# Outdoor human-powered/land activity types eligible for hill-bagging matches
+# (excludes indoor/virtual activities and lift-served downhill skiing).
+DOBIH_ACTIVITY_TYPES = {
+    "Run", "TrailRun",
+    "Hike", "Walk", "Snowshoe",
+    "Ride", "MountainBikeRide", "GravelRide", "EBikeRide",
+    "NordicSki", "BackcountrySki",
+}
+DOBIH_MATCH_RADIUS_M = 120.0
 
 # Country name (as Strava's geocoder returns it) -> ISO 3166-1 alpha-2, for
 # building a flag emoji. Not exhaustive - extend as new countries show up.
@@ -110,7 +154,6 @@ TOKEN_URL = "https://www.strava.com/oauth/token"
 API_BASE = "https://www.strava.com/api/v3"
 
 PEAK_RE = re.compile(r"⛰️\s*([^•\n]+?)\s*\(\s*([\d,]+)\s*m\s*\)")
-ELEVATION_RE = re.compile(r"⬆️\s*(\d{4})\s*=\s*([\d,]+)\s*m")
 
 # Summit Bag's peak database doesn't cover Mt Rinjani (Lombok, Indonesia) -
 # no "⛰️" segment was ever appended to these activities' descriptions, even
@@ -125,6 +168,7 @@ MANUAL_PEAK_OVERRIDES = {
 RUN_TYPES = {"Run", "TrailRun", "VirtualRun"}
 RIDE_TYPES = {"Ride", "MountainBikeRide", "GravelRide", "EBikeRide", "VirtualRide", "Velomobile", "Handcycle"}
 HIKE_TYPES = {"Hike", "Walk", "Snowshoe"}
+XC_SKI_TYPES = {"NordicSki", "BackcountrySki"}
 SKI_TYPES = {"AlpineSki", "BackcountrySki", "NordicSki", "Snowboard"}
 
 # Strava's actual default limits (non-upload endpoints): 100 req / 15 min,
@@ -251,20 +295,26 @@ def bucket_for(sport_type):
     return "Other"
 
 
-def parse_description(description):
-    """Return (peaks, elevation_reading) parsed from a Summit Bag description.
+def elevation_bucket_for(sport_type):
+    """Bucket for elevation gain stats. Excludes lift-served downhill
+    (AlpineSki, Snowboard) and non-uphill/water sports; keeps human-powered
+    XC/backcountry skiing as its own 'XC Ski' category."""
+    if sport_type in RUN_TYPES:
+        return "Run"
+    if sport_type in RIDE_TYPES:
+        return "Ride"
+    if sport_type in HIKE_TYPES:
+        return "Hike"
+    if sport_type in XC_SKI_TYPES:
+        return "XC Ski"
+    return None
 
-    peaks: list of (name, height_m)
-    elevation_reading: (year, total_m) or None
-    """
+
+def parse_description(description):
+    """Return list of (name, height_m) peaks parsed from a Summit Bag description."""
     if not description:
-        return [], None
-    peaks = [(name.strip(), int(height.replace(",", ""))) for name, height in PEAK_RE.findall(description)]
-    elev_match = ELEVATION_RE.search(description)
-    elevation_reading = None
-    if elev_match:
-        elevation_reading = (int(elev_match.group(1)), int(elev_match.group(2).replace(",", "")))
-    return peaks, elevation_reading
+        return []
+    return [(name.strip(), int(height.replace(",", ""))) for name, height in PEAK_RE.findall(description)]
 
 
 def peak_key(activity_id, name, date):
@@ -283,8 +333,8 @@ def load_state():
         "backfill_cursor_epoch": 0,
         "full_backfill_complete": False,
         "peaks": {},
-        "elevation": {},
         "activities": {},
+        "cached_cities": {},
     }
     if DATA_FILE.exists():
         with open(DATA_FILE) as f:
@@ -296,12 +346,175 @@ def load_state():
             peak_key(p.get("activity_id"), p["name"], p["date"]): p
             for p in raw.get("peaks", [])
         }
-        state["elevation"] = raw.get("elevation", {})
+        state["cached_cities"] = {
+            a["id"]: a["location_city"]
+            for a in raw.get("recent_public_activities", [])
+            if a.get("id") and a.get("location_city")
+        }
     if ACTIVITIES_FILE.exists():
         with open(ACTIVITIES_FILE) as f:
             raw_activities = json.load(f)
         state["activities"] = {a["id"]: a for a in raw_activities}
     return state
+
+
+def _decode_polyline(encoded):
+    points = []
+    index = lat = lng = 0
+    length = len(encoded)
+    while index < length:
+        result, shift = 1, 0
+        while True:
+            b = ord(encoded[index]) - 63 - 1
+            index += 1
+            result += b << shift
+            shift += 5
+            if b < 0x1f:
+                break
+        lat += ~(result >> 1) if (result & 1) else (result >> 1)
+
+        result, shift = 1, 0
+        while True:
+            b = ord(encoded[index]) - 63 - 1
+            index += 1
+            result += b << shift
+            shift += 5
+            if b < 0x1f:
+                break
+        lng += ~(result >> 1) if (result & 1) else (result >> 1)
+
+        points.append((lat * 1e-5, lng * 1e-5))
+    return points
+
+
+def _point_to_segment_m(plat, plng, lat1, lng1, lat2, lng2):
+    """Approximate distance in metres from point P to segment AB using a local
+    equirectangular projection (accurate to <0.5% at hill-matching distances)."""
+    m_per_deg_lat = 111320.0
+    m_per_deg_lng = 111320.0 * math.cos(math.radians(plat))
+    ax, ay = (lng1 - plng) * m_per_deg_lng, (lat1 - plat) * m_per_deg_lat
+    bx, by = (lng2 - plng) * m_per_deg_lng, (lat2 - plat) * m_per_deg_lat
+    dx, dy = bx - ax, by - ay
+    seg_len_sq = dx * dx + dy * dy
+    if seg_len_sq == 0.0:
+        return math.hypot(ax, ay)
+    t = max(0.0, min(1.0, -(ax * dx + ay * dy) / seg_len_sq))
+    cx, cy = ax + t * dx, ay + t * dy
+    return math.hypot(cx, cy)
+
+
+def compute_dobih_coverage(activities):
+    """Match outdoor activity polylines against the compact DoBIH hill CSV and
+    return (hill_lists, country_hills) with bagged summit names and heights."""
+    if not DOBIH_FILE.exists():
+        return [], []
+
+    hills = []
+    list_totals = collections.Counter()
+    country_totals = collections.Counter()
+    grid = collections.defaultdict(list)
+    with open(DOBIH_FILE, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            lat = float(row["lat"])
+            lng = float(row["lng"])
+            height_m = round(float(row["metres"])) if row.get("metres") else 0
+            country = row.get("country", "")
+            codes = [c for c in row["lists"].split(",") if c]
+            if country == "M":
+                codes.append("Manx")
+            countries = ["E", "S"] if country == "ES" else ([country] if country else [])
+            hill = {
+                "id": row["id"],
+                "name": row["name"],
+                "height_m": height_m,
+                "lat": lat,
+                "lng": lng,
+                "codes": codes,
+                "countries": countries,
+            }
+            hills.append(hill)
+            for c in codes:
+                list_totals[c] += 1
+            for c in countries:
+                country_totals[c] += 1
+            grid[(int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05)))].append(hill)
+
+    bagged_ids = set()
+    for a in activities:
+        st = a.get("sport_type") or a.get("type")
+        if st not in DOBIH_ACTIVITY_TYPES:
+            continue
+        poly = a.get("map_summary_polyline")
+        if not poly:
+            continue
+        pts = _decode_polyline(poly)
+        if not pts:
+            continue
+        lats = [p[0] for p in pts]
+        lngs = [p[1] for p in pts]
+        # Quick UK & Ireland bounding-box reject
+        if max(lats) < 49.0 or min(lats) > 61.5 or max(lngs) < -11.0 or min(lngs) > 2.5:
+            continue
+        cells = set()
+        for lat, lng in pts:
+            gx, gy = int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05))
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    cells.add((gx + dx, gy + dy))
+        for cell in cells:
+            for hill in grid.get(cell, ()):
+                hid = hill["id"]
+                if hid in bagged_ids:
+                    continue
+                hlat, hlng = hill["lat"], hill["lng"]
+                for i in range(len(pts)):
+                    lat1, lng1 = pts[i]
+                    if i + 1 < len(pts):
+                        lat2, lng2 = pts[i + 1]
+                        if (
+                            min(lat1, lat2) - 0.003 <= hlat <= max(lat1, lat2) + 0.003
+                            and min(lng1, lng2) - 0.005 <= hlng <= max(lng1, lng2) + 0.005
+                        ):
+                            if _point_to_segment_m(hlat, hlng, lat1, lng1, lat2, lng2) <= DOBIH_MATCH_RADIUS_M:
+                                bagged_ids.add(hid)
+                                break
+                    else:
+                        if abs(lat1 - hlat) < 0.003 and abs(lng1 - hlng) < 0.005:
+                            if _point_to_segment_m(hlat, hlng, lat1, lng1, lat1, lng1) <= DOBIH_MATCH_RADIUS_M:
+                                bagged_ids.add(hid)
+                                break
+
+    bagged_by_list = collections.defaultdict(list)
+    bagged_by_country = collections.defaultdict(list)
+    for hill in hills:
+        if hill["id"] in bagged_ids:
+            entry = {"name": hill["name"], "height_m": hill["height_m"]}
+            for c in hill["codes"]:
+                bagged_by_list[c].append(entry)
+            for c in hill["countries"]:
+                bagged_by_country[c].append(entry)
+
+    def build_groups(spec, totals, bagged_map):
+        groups = []
+        for code, label in spec:
+            summits = sorted(bagged_map.get(code, []), key=lambda s: (-s["height_m"], s["name"]))
+            total = totals.get(code, 0)
+            if summits and total > 0:
+                groups.append({
+                    "code": code,
+                    "name": label,
+                    "bagged": len(summits),
+                    "total": total,
+                    "pct": round(len(summits) / total * 100, 1),
+                    "summits": summits,
+                })
+        groups.sort(key=lambda r: (r["pct"], r["bagged"]), reverse=True)
+        return groups
+
+    return (
+        build_groups(DOBIH_LISTS, list_totals, bagged_by_list),
+        build_groups(DOBIH_COUNTRIES, country_totals, bagged_by_country),
+    )
 
 
 def save_state(state):
@@ -354,7 +567,7 @@ def save_state(state):
         latlng = a.get("start_latlng")
         if cities and latlng and len(latlng) == 2:
             return nearest_city(latlng[0], latlng[1], cities)
-        return None
+        return state.get("cached_cities", {}).get(a["id"])
 
     recent_public_activities = [
         {
@@ -372,8 +585,25 @@ def save_state(state):
         for a in recent5
     ]
 
+    # Compute yearly elevation gain directly from each activity's Strava
+    # total_elevation_gain rather than parsing Summit Bag's "🦶⬆️ YYYY" line:
+    # Summit Bag combines Hike, Walk, Run, and TrailRun into a single on-foot
+    # counter, so storing that per-bucket double-counted Run and Hike.
+    elevation_raw = {b: {} for b in ("Hike", "Run", "Ride", "XC Ski")}
+    for a in state["activities"].values():
+        ebucket = elevation_bucket_for(a.get("sport_type") or a.get("type"))
+        gain = a.get("total_elevation_gain") or 0
+        date_str = a.get("start_date_local") or a.get("start_date")
+        if ebucket and gain > 0 and date_str:
+            year = int(date_str[:4])
+            elevation_raw[ebucket][year] = elevation_raw[ebucket].get(year, 0.0) + gain
+    elevation = {
+        b: {yr: round(v) for yr, v in sorted(by_year.items()) if round(v) > 0}
+        for b, by_year in elevation_raw.items()
+        if any(round(v) > 0 for v in by_year.values())
+    }
     total_elevation_m = sum(
-        m for by_year in state["elevation"].values() for m in by_year.values()
+        m for by_year in elevation.values() for m in by_year.values()
     )
 
     distance_totals_km = {"Run": 0.0, "Ride": 0.0, "Hike": 0.0}
@@ -383,6 +613,8 @@ def save_state(state):
             distance_totals_km[bucket] += a["distance"] / 1000.0
     distance_totals_km = {k: round(v) for k, v in distance_totals_km.items()}
 
+    hill_lists, country_hills = compute_dobih_coverage(state["activities"].values())
+
     out = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "last_processed_epoch": state["last_processed_epoch"],
@@ -391,8 +623,10 @@ def save_state(state):
         "peak_count": len(peaks_sorted),
         "latest_peaks": latest_peaks,
         "top_peaks": top_peaks,
+        "hill_lists": hill_lists,
+        "country_hills": country_hills,
         "peaks": peaks_sorted,
-        "elevation": state["elevation"],
+        "elevation": elevation,
         "total_elevation_m": round(total_elevation_m),
         "distance_totals_km": distance_totals_km,
         "recent_public_activities": recent_public_activities,
@@ -421,7 +655,7 @@ ACTIVITY_FIELDS = (
 
 def process_activity(state, summary):
     detail = get_activity_detail(summary["id"])
-    peaks, elevation_reading = parse_description(detail.get("description"))
+    peaks = parse_description(detail.get("description"))
     peaks = peaks + MANUAL_PEAK_OVERRIDES.get(detail.get("id"), [])
     sport_type = summary.get("sport_type") or summary.get("type", "Other")
     bucket = bucket_for(sport_type)
@@ -457,11 +691,6 @@ def process_activity(state, summary):
             "activity_name": detail.get("name"),
         }
 
-    if elevation_reading:
-        year, total_m = elevation_reading
-        state["elevation"].setdefault(bucket, {})
-        state["elevation"][bucket][year] = total_m
-
     activity_record = {field: detail.get(field) for field in ACTIVITY_FIELDS}
     activity_record["peak_names"] = [name for name, _ in peaks]
     # Only the summary polyline (a coarse, already-simplified route) - the
@@ -475,6 +704,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--full", action="store_true", help="backfill entire activity history (resumable)")
     parser.add_argument(
+        "--rebuild", action="store_true",
+        help="recompute _data/summitbag_stats.yml from local _data/summitbag_activities.json without calling Strava",
+    )
+    parser.add_argument(
         "--refresh-recent-days", type=int, default=None,
         help="reprocess activities from the last N days even if already seen "
              "(cheap way to backfill newly-added fields onto recent activities "
@@ -483,6 +716,10 @@ def main():
     args = parser.parse_args()
 
     state = load_state()
+    if args.rebuild:
+        save_state(state)
+        print(f"Rebuilt {DATA_FILE} from {len(state['activities'])} cached activities", file=sys.stderr)
+        return
     exhausted = False
     unexpected_error = None
 

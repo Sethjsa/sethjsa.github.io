@@ -1,0 +1,46 @@
+{% assign sb = site.data.summitbag_stats %}
+{% if sb.hill_lists.size > 0 or sb.country_hills.size > 0 %}
+<div class="widget-box uk-summits-viz">
+  {% if sb.hill_lists and sb.hill_lists.size > 0 %}
+    <p class="lb-section-title">Hill lists</p>
+    <div class="hill-groups-grid">
+      {% for hl in sb.hill_lists %}
+        <details class="hill-group">
+          <summary>
+            <span class="hill-group-name">{{ hl.name }}</span>
+            <span class="hill-group-count">{{ hl.bagged }}/{{ hl.total }} <span class="peak-date">({{ hl.pct }}%)</span></span>
+          </summary>
+          <ul class="hill-group-summits">
+            {% for s in hl.summits %}
+              <li>{{ s.name }} <span class="peak-height">&ndash; {{ s.height_m }}m</span></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if sb.country_hills and sb.country_hills.size > 0 %}
+    <p class="lb-section-title">By country</p>
+    <div class="hill-groups-grid">
+      {% for c in sb.country_hills %}
+        <details class="hill-group">
+          <summary>
+            <span class="hill-group-name">{{ c.name }}</span>
+            <span class="hill-group-count">{{ c.bagged }}/{{ c.total }} <span class="peak-date">({{ c.pct }}%)</span></span>
+          </summary>
+          <ul class="hill-group-summits">
+            {% for s in c.summits %}
+              <li>{{ s.name }} <span class="peak-height">&ndash; {{ s.height_m }}m</span></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <p style="font-size:0.75em; color:#999; margin:0.5em 0 0;">
+    matched against <a href="https://www.hills-database.co.uk/" target="_blank" rel="noopener">DoBIH</a> v18.6 &middot; updated {{ sb.last_updated }}
+  </p>
+</div>
+{% endif %}
