@@ -3,7 +3,7 @@ last_updated: '2026-12-26'
 last_processed_epoch: 1798298623
 backfill_cursor_epoch: 0
 full_backfill_complete: false
-peak_count: 360
+peak_count: 362
 latest_peaks:
 - name: Bradda Hill
   height_m: 233
@@ -103,7 +103,7 @@ most_climbed:
   flag: 🇮🇲
 - name: Bradda Hill
   height_m: 233
-  count: 8
+  count: 9
   flag: 🇮🇲
 - name: Cronk ny Arrey Laa
   height_m: 439
@@ -1297,6 +1297,16 @@ global_countries:
   - name: Maria Elend-Sattel / Sedlo Suha
     height_m: 1439
     count: 1
+- name: Finland
+  flag: 🇫🇮
+  bagged: 2
+  summits:
+  - name: Kaunispää
+    height_m: 438
+    count: 1
+  - name: Puolalanmäki
+    height_m: 36
+    count: 1
 - name: Germany
   flag: 🇩🇪
   bagged: 2
@@ -1306,13 +1316,6 @@ global_countries:
     count: 1
   - name: Kleiner Bunkerberg
     height_m: 68
-    count: 1
-- name: Finland
-  flag: 🇫🇮
-  bagged: 1
-  summits:
-  - name: Puolalanmäki
-    height_m: 36
     count: 1
 - name: Indonesia
   flag: 🇮🇩
@@ -1831,6 +1834,15 @@ peaks:
   flag: 🇮🇲
   activity_id: 9532943193
   activity_name: Lunch Hike
+- name: Bradda Hill
+  height_m: 233
+  type: Hike
+  date: '2023-07-26'
+  location_city: null
+  location_country: Isle of Man
+  flag: 🇮🇲
+  activity_id: 9524453258
+  activity_name: ' Bradda Head '
 - name: Trou de la Mouche
   height_m: 2453
   type: Hike
@@ -3532,6 +3544,15 @@ peaks:
   flag: 🇫🇮
   activity_id: 17637598936
   activity_name: Turku
+- name: Kaunispää
+  height_m: 438
+  type: Ski
+  date: '2026-03-20'
+  location_city: null
+  location_country: Finland
+  flag: 🇫🇮
+  activity_id: 17791096135
+  activity_name: 225' XC Skate - Day out in Saariselkä
 - name: North Barrule
   height_m: 565
   type: Run

@@ -247,6 +247,7 @@ PEAK_RE = re.compile(r"⛰️\s*([^•\n]+?)\s*\(\s*([\d,]+)\s*m\s*\)")
 # it applies only to that specific ascent.
 MANUAL_PEAK_OVERRIDES = {
     14351074800: [("Mt Rinjani", 3726)],  # "Mt Rinjani Day 2" - Crater Rim - Summit - Crater Lake
+    17791096135: [("Kaunispää", 438)],   # "225' XC Skate - Day out in Saariselkä" - elev_high 450m
 }
 
 RUN_TYPES = {"Run", "TrailRun", "VirtualRun"}
@@ -618,6 +619,15 @@ def compute_dobih_coverage(activities):
     )
 
 
+def _is_lift_ski_peak(peak, activities_by_id):
+    if peak.get("type") != "Ski":
+        return False
+    a = activities_by_id.get(peak.get("activity_id"))
+    if a and (a.get("sport_type") or a.get("type")) in XC_SKI_TYPES:
+        return False
+    return True
+
+
 def _norm_peak_name(s):
     """Normalize peak names for cross-source matching (strip diacritics,
     prefixes like Mt./Mount, parentheticals, and punctuation)."""
@@ -724,9 +734,10 @@ def compute_global_coverage(activities, peaks_sorted):
     # Worldwide by country: aggregate all non-UK/Isle-of-Man bagged peaks from
     # Summit Bag (excluding lift-served downhill Ski), grouped by reverse-geocoded
     # country, with repeat climb counts.
+    act_by_id = {a["id"]: a for a in activities}
     by_country_tally = collections.defaultdict(collections.Counter)
     for p in peaks_sorted:
-        if p.get("type") == "Ski":
+        if _is_lift_ski_peak(p, act_by_id):
             continue
         country = p.get("location_country")
         if not country or country in ("United Kingdom", "Isle of Man"):
@@ -995,6 +1006,35 @@ def main():
 
     state = load_state()
     if args.rebuild:
+        # Re-extract peaks from cached activity descriptions + manual overrides
+        # (preserving any previously reverse-geocoded country/flag).
+        for a in state["activities"].values():
+            peaks = parse_description(a.get("description")) + MANUAL_PEAK_OVERRIDES.get(a.get("id"), [])
+            if not peaks:
+                continue
+            sport_type = a.get("sport_type") or a.get("type", "Other")
+            bucket = bucket_for(sport_type)
+            date = a["start_date"][:10]
+            for name, height_m in peaks:
+                key = peak_key(a.get("id"), name, date)
+                prev = state["peaks"].get(key, {})
+                country = a.get("location_country") or prev.get("location_country")
+                if not country and a.get("id") == 17791096135:
+                    country = "Finland"
+                elif not country and a.get("id") == 9524453258:
+                    country = "Isle of Man"
+                flag = flag_for_country(country) if country else prev.get("flag")
+                state["peaks"][key] = {
+                    "name": name,
+                    "height_m": height_m,
+                    "type": bucket,
+                    "date": date,
+                    "location_city": a.get("location_city") or prev.get("location_city"),
+                    "location_country": country,
+                    "flag": flag,
+                    "activity_id": a.get("id"),
+                    "activity_name": a.get("name"),
+                }
         save_state(state)
         print(f"Rebuilt {DATA_FILE} from {len(state['activities'])} cached activities", file=sys.stderr)
         return
