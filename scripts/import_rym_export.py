@@ -98,6 +98,12 @@ def main():
             "stars": rating / 2.0,
         })
 
+    dist = {f"{i / 2:.1f}": 0 for i in range(1, 11)}
+    for a in albums:
+        key = f"{a['stars']:.1f}"
+        if key in dist:
+            dist[key] += 1
+
     albums.sort(key=lambda a: a["rating"], reverse=True)
     top = albums[:TOP_N]
 
@@ -112,6 +118,7 @@ def main():
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "total_rated": len(albums),
         "average_rating": round(sum(a["rating"] for a in albums) / len(albums), 2) if albums else 0,
+        "rating_distribution": dist,
         "top_rated": top,
     }
     with open(DATA_FILE, "w") as f:

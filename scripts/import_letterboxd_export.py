@@ -42,6 +42,12 @@ def main():
     for r in rows:
         r["Rating"] = float(r["Rating"])
 
+    dist = {f"{i / 2:.1f}": 0 for i in range(1, 11)}
+    for r in rows:
+        key = f"{r['Rating']:.1f}"
+        if key in dist:
+            dist[key] += 1
+
     # Highest rating first, most-recently-rated first among ties.
     rows.sort(key=lambda r: (r["Rating"], r["Date"]), reverse=True)
     top = rows[:TOP_N]
@@ -50,6 +56,7 @@ def main():
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "total_rated": len(rows),
         "average_rating": round(sum(r["Rating"] for r in rows) / len(rows), 2),
+        "rating_distribution": dist,
         "top_rated": [
             {
                 "name": r["Name"],

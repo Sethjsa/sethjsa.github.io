@@ -51,6 +51,13 @@
     </ol>
   {% endif %}
 
+  {% if rym_ratings.rating_distribution %}
+    <details class="stats-details">
+      <summary class="lb-section-title">Rating distribution</summary>
+      <div id="rym-ratings-chart"></div>
+    </details>
+  {% endif %}
+
   <details class="stats-details">
     <summary class="lb-section-title">Stats</summary>
     <div id="lastfm-chart"></div>
@@ -319,4 +326,67 @@
   setupToggle();
 })();
 </script>
+{% if rym_ratings.rating_distribution %}
+<script type="application/json" id="rym-ratings-data">{{ rym_ratings.rating_distribution | jsonify }}</script>
+<script>
+(function() {
+  var el = document.getElementById('rym-ratings-data');
+  var container = document.getElementById('rym-ratings-chart');
+  if (!el || !container) return;
+  var dist = JSON.parse(el.textContent);
+  var keys = ['0.5','1.0','1.5','2.0','2.5','3.0','3.5','4.0','4.5','5.0'];
+  var vals = keys.map(function(k) { return dist[k] || 0; });
+  var maxVal = Math.max.apply(null, vals);
+  if (maxVal <= 0) return;
+
+  var svgns = 'http://www.w3.org/2000/svg';
+  var W = 380, H = 120, padL = 8, padR = 8, padT = 18, padB = 20;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var slot = plotW / keys.length, barW = slot * 0.7;
+
+  var svg = document.createElementNS(svgns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.style.maxWidth = '420px';
+
+  keys.forEach(function(k, i) {
+    var v = vals[i];
+    var x = padL + i * slot + (slot - barW) / 2;
+    var h = (v / maxVal) * plotH;
+    var y = padT + plotH - h;
+
+    if (h > 0) {
+      var rect = document.createElementNS(svgns, 'rect');
+      rect.setAttribute('x', x);
+      rect.setAttribute('y', y);
+      rect.setAttribute('width', barW);
+      rect.setAttribute('height', h);
+      rect.setAttribute('rx', 2);
+      rect.setAttribute('class', 'sb-bar-seg');
+      rect.style.fill = 'var(--lfm-series-1)';
+      var title = document.createElementNS(svgns, 'title');
+      title.textContent = k + '★: ' + v + ' albums';
+      rect.appendChild(title);
+      svg.appendChild(rect);
+
+      var cnt = document.createElementNS(svgns, 'text');
+      cnt.setAttribute('x', x + barW / 2);
+      cnt.setAttribute('y', y - 3);
+      cnt.setAttribute('class', 'sb-bar-total');
+      cnt.textContent = v;
+      svg.appendChild(cnt);
+    }
+
+    var lbl = document.createElementNS(svgns, 'text');
+    lbl.setAttribute('x', x + barW / 2);
+    lbl.setAttribute('y', H - 4);
+    lbl.setAttribute('text-anchor', 'middle');
+    lbl.setAttribute('class', 'sb-axis-label');
+    lbl.textContent = k.endsWith('.0') ? k.slice(0, 1) + '★' : '';
+    svg.appendChild(lbl);
+  });
+
+  container.appendChild(svg);
+})();
+</script>
+{% endif %}
 {% endif %}

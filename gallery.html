@@ -16,6 +16,10 @@
         Amsterdam, London, Edinburgh, Cambridge, Prague, Helsinki, Singapore, Iceland, Malta, Chicago, New York, Yosemite, San Francisco, Austin, Seattle, Rocky Mountains, Washington D.C., Baltimore, Belfast, Paris, Seoul, Lombok, Faroe Islands, Isle of Man, and others.
          I own all the images. </p>
         <p> Here's an unordered selection of my favourites</p>
+      <div class="lfm-period-toggle gallery-sort-toggle">
+        <button type="button" data-sort="random" class="active">Random</button>
+        <button type="button" data-sort="date">By date</button>
+      </div>
       <div class="gallery">
         {% assign unshuffled_images = site.static_files | where_exp: "f", "f.path contains '/images/gallery/'" %}
         {% assign gallery_images = unshuffled_images | sample: unshuffled_images.size %}
@@ -24,6 +28,7 @@
           {% assign meta = site.data.gallery_metadata[img.name] %}
           {% assign dims = site.data.gallery_dimensions[img.name] %}
           <a href="{{ img.path }}" target="_blank"
+             data-date="{{ meta.date | default: '' }}"
              data-caption="{{ caption | default: '' | escape }}"
              data-meta="{% if meta %}{% if meta.location %}{{ meta.location }}{% endif %}{% if meta.film %}{% if meta.location %} · {% endif %}{{ meta.film }}{% endif %}{% if meta.date %}{% if meta.location or meta.film %} · {% endif %}{{ meta.date }}{% endif %}{% endif %}">
             <img src="{{ img.path }}" alt="{{ caption | default: '' }}"
@@ -61,11 +66,40 @@
       (function () {
         var gallery = document.querySelector('.gallery');
         var links = Array.prototype.slice.call(gallery.querySelectorAll('a'));
+        var initialOrder = links.slice();
         links.forEach(function (a, i) {
           var img = a.querySelector('img');
           img.style.transitionDelay = Math.min(i * 25, 400) + 'ms';
           var reveal = function () { img.classList.add('loaded'); };
           if (img.complete) { reveal(); } else { img.addEventListener('load', reveal); }
+        });
+
+        function applyOrder(ordered) {
+          links = ordered;
+          var frag = document.createDocumentFragment();
+          ordered.forEach(function (a) { frag.appendChild(a); });
+          gallery.appendChild(frag);
+        }
+
+        var sortButtons = document.querySelectorAll('.gallery-sort-toggle button');
+        sortButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sortButtons.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            if (btn.getAttribute('data-sort') === 'date') {
+              var byDate = initialOrder.slice().sort(function (a, b) {
+                var da = a.dataset.date || '';
+                var db = b.dataset.date || '';
+                if (da === db) return 0;
+                if (!da) return 1;
+                if (!db) return -1;
+                return db.localeCompare(da);
+              });
+              applyOrder(byDate);
+            } else {
+              applyOrder(initialOrder.slice());
+            }
+          });
         });
 
         var lb = document.getElementById('lightbox');
@@ -102,11 +136,11 @@
           document.body.style.overflow = '';
         }
 
-        links.forEach(function (a, i) {
+        links.forEach(function (a) {
           a.addEventListener('click', function (e) {
             if (e.metaKey || e.ctrlKey || e.shiftKey) return;
             e.preventDefault();
-            show(i);
+            show(links.indexOf(a));
           });
         });
 
