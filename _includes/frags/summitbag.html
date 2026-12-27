@@ -15,7 +15,7 @@
     </table>
   </div>
 
-  {% if sb.top_peaks.size > 0 or sb.most_climbed.size > 0 %}
+  {% if sb.top_peaks.size > 0 or sb.most_climbed.size > 0 or sb.biggest_days.size > 0 %}
     <div class="top-peaks-row">
       {% if sb.top_peaks and sb.top_peaks.size > 0 %}
         <div class="top-peaks-box">
@@ -23,7 +23,7 @@
           <ol>
             {% for p in sb.top_peaks %}
               <li>
-                {% if p.flag %}{{ p.flag }} {% endif %}{{ p.name }}
+                {% if p.flag %}{{ p.flag }} {% endif %}{% if p.activity_id %}<a class="stealth-link" href="https://www.strava.com/activities/{{ p.activity_id }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}
                 <span class="peak-height">&ndash; {{ p.height_m }}m</span>
                 <span class="peak-date">({{ p.date | date: "%-d.%-m.%y" }})</span>
               </li>
@@ -38,7 +38,7 @@
           <ol>
             {% for p in sb.most_climbed %}
               <li>
-                {% if p.flag %}{{ p.flag }} {% endif %}{{ p.name }}
+                {% if p.flag %}{{ p.flag }} {% endif %}{% if p.activity_id %}<a class="stealth-link" href="https://www.strava.com/activities/{{ p.activity_id }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}
                 <span class="peak-height">&ndash; {{ p.height_m }}m</span>
                 <span class="peak-count">&times;{{ p.count }}</span>
               </li>
@@ -46,11 +46,32 @@
           </ol>
         </div>
       {% endif %}
+
+      {% if sb.biggest_days and sb.biggest_days.size > 0 %}
+        <div class="top-peaks-box">
+          <p class="top-peaks-title">Biggest days</p>
+          <ul class="biggest-days-list">
+            {% for b in sb.biggest_days %}
+              <li>
+                <span class="biggest-day-label">{{ b.label }}</span>
+                <a class="stealth-link" href="https://www.strava.com/activities/{{ b.activity_id }}" target="_blank" rel="noopener" title="{{ b.name }} ({{ b.date | date: '%-d.%-m.%y' }})">
+                  <strong>{{ b.value }}</strong>
+                  <span class="peak-date">({{ b.date | date: "%-d.%-m.%y" }})</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
     </div>
   {% endif %}
 
   <details class="stats-details">
     <summary class="lb-section-title">Stats</summary>
+    <div class="lfm-period-toggle sb-metric-toggle">
+      <button type="button" data-metric="elevation" class="active">Elevation</button>
+      <button type="button" data-metric="distance">Distance</button>
+    </div>
     <div id="summitbag-chart"></div>
   </details>
 
@@ -155,11 +176,17 @@
     el.addEventListener('blur', hide);
   }
 
-  function buildChart() {
-    var elevation = sb.elevation || {};
+  function buildChart(metric) {
+    metric = metric || 'elevation';
+    var series = (metric === 'distance' ? sb.distance : sb.elevation) || {};
+    var unit = metric === 'distance' ? ' km' : 'm';
+    var container = document.getElementById('summitbag-chart');
+    if (!container) return;
+    container.textContent = '';
+
     var years = [];
     BUCKETS.forEach(function(b) {
-      Object.keys(elevation[b] || {}).forEach(function(y) {
+      Object.keys(series[b] || {}).forEach(function(y) {
         y = parseInt(y, 10);
         if (y >= CHART_MIN_YEAR && years.indexOf(y) === -1) years.push(y);
       });
@@ -169,7 +196,7 @@
 
     var totals = years.map(function(year) {
       var t = 0;
-      BUCKETS.forEach(function(b) { t += (elevation[b] && elevation[b][year]) || 0; });
+      BUCKETS.forEach(function(b) { t += (series[b] && series[b][year]) || 0; });
       return t;
     });
     var niceMax = niceCeil(Math.max.apply(null, totals));
@@ -209,7 +236,7 @@
       var baseline = padTop + plotH;
       var segs = [];
       BUCKETS.forEach(function(b) {
-        var v = (elevation[b] && elevation[b][year]) || 0;
+        var v = (series[b] && series[b][year]) || 0;
         if (v > 0) segs.push({ bucket: b, value: v });
       });
 
@@ -244,8 +271,8 @@
         mark.setAttribute('class', 'sb-bar-seg');
         mark.setAttribute('tabindex', '0');
         mark.setAttribute('role', 'img');
-        mark.setAttribute('aria-label', s.bucket + ' ' + year + ': ' + formatMeters(s.value) + 'm');
-        attachTooltip(mark, s.bucket + ' · ' + year, formatMeters(s.value) + 'm');
+        mark.setAttribute('aria-label', s.bucket + ' ' + year + ': ' + formatMeters(s.value) + unit);
+        attachTooltip(mark, s.bucket + ' · ' + year, formatMeters(s.value) + unit);
         svg.appendChild(mark);
 
         cumulative += s.value;
@@ -256,7 +283,7 @@
       totalLabel.setAttribute('x', x + barW / 2);
       totalLabel.setAttribute('y', Math.max(totalTop - 4, padTop - 2));
       totalLabel.setAttribute('class', 'sb-bar-total');
-      totalLabel.textContent = formatMeters(totals[i]) + 'm';
+      totalLabel.textContent = formatMeters(totals[i]) + unit;
       svg.appendChild(totalLabel);
 
       var xLabel = document.createElementNS(svgns, 'text');
@@ -268,11 +295,10 @@
       svg.appendChild(xLabel);
     });
 
-    var container = document.getElementById('summitbag-chart');
     container.appendChild(svg);
 
     var usedBuckets = BUCKETS.filter(function(b) {
-      return years.some(function(year) { return (elevation[b] && elevation[b][year]) > 0; });
+      return years.some(function(year) { return (series[b] && series[b][year]) > 0; });
     });
     var legend = document.createElement('div');
     legend.className = 'sb-legend-row';
@@ -358,7 +384,16 @@
     });
   }
 
-  buildChart();
+  var metricButtons = document.querySelectorAll('.sb-metric-toggle button');
+  metricButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      metricButtons.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      buildChart(btn.getAttribute('data-metric'));
+    });
+  });
+
+  buildChart('elevation');
   buildPeaksList();
 })();
 </script>

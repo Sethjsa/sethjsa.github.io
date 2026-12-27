@@ -53,6 +53,7 @@ DATA_FILE = REPO_ROOT / "_data" / "summitbag_stats.yml"
 ACTIVITIES_FILE = REPO_ROOT / "_data" / "summitbag_activities.json"
 DOBIH_FILE = REPO_ROOT / "scripts" / "data" / "dobih_hills.csv"
 GLOBAL_PEAKS_FILE = REPO_ROOT / "scripts" / "data" / "global_peaks.csv"
+COUNTRIES_MANUAL_FILE = REPO_ROOT / "_data" / "countries_visited.yml"
 
 # Ordered list of British & Irish hill lists to report coverage for (codes
 # match DoBIH v18.6 classification columns; "Manx" is synthetic for all DoBIH
@@ -118,7 +119,12 @@ COUNTRY_TO_ISO2 = {
     "Portugal": "PT", "Switzerland": "CH", "Austria": "AT", "Poland": "PL",
     "South Korea": "KR", "Korea": "KR", "Canada": "CA", "Mexico": "MX",
     "Luxembourg": "LU", "China": "CN", "Slovenia": "SI", "Croatia": "HR",
-    "Greece": "GR", "New Zealand": "NZ", "Australia": "AU",
+    "Greece": "GR", "New Zealand": "NZ", "Australia": "AU", "Estonia": "EE",
+    "Hungary": "HU", "Morocco": "MA", "Latvia": "LV", "Lithuania": "LT",
+    "Slovakia": "SK", "Romania": "RO", "Bulgaria": "BG", "Turkey": "TR",
+    "Thailand": "TH", "Vietnam": "VN", "Malaysia": "MY", "Taiwan": "TW",
+    "India": "IN", "Nepal": "NP", "South Africa": "ZA", "Brazil": "BR",
+    "Argentina": "AR", "Chile": "CL", "Peru": "PE",
 }
 
 COUNTRY_NAME_NORMALIZE = {
@@ -489,9 +495,12 @@ def _point_to_segment_m(plat, plng, lat1, lng1, lat2, lng2):
 
 
 def _match_activities_to_hills(activities, grid, radius_m, bbox=None):
-    """Return Counter of hill_id -> number of distinct outdoor activities whose
-    summary polyline passes within `radius_m` of the hill."""
+    """Return (counts, latest_activity) where counts maps hill_id -> number of
+    distinct outdoor activities passing within `radius_m`, and latest_activity
+    maps hill_id -> most recent matching Strava activity_id."""
     counts = collections.Counter()
+    latest_act = {}
+    latest_date = {}
     lat_pad = radius_m / 111320.0 + 0.001
     lng_pad = lat_pad * 2.0
     for a in activities:
@@ -539,9 +548,14 @@ def _match_activities_to_hills(activities, grid, radius_m, bbox=None):
                             if _point_to_segment_m(hlat, hlng, lat1, lng1, lat1, lng1) <= radius_m:
                                 matched_this_activity.add(hid)
                                 break
+        adate = a.get("start_date", "")
+        aid = a.get("id")
         for hid in matched_this_activity:
             counts[hid] += 1
-    return counts
+            if aid and adate >= latest_date.get(hid, ""):
+                latest_date[hid] = adate
+                latest_act[hid] = aid
+    return counts, latest_act
 
 
 def compute_dobih_coverage(activities):
@@ -581,7 +595,7 @@ def compute_dobih_coverage(activities):
                 country_totals[c] += 1
             grid[(int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05)))].append(hill)
 
-    climb_counts = _match_activities_to_hills(
+    climb_counts, latest_acts = _match_activities_to_hills(
         activities, grid, DOBIH_MATCH_RADIUS_M, bbox=(49.0, 61.5, -11.0, 2.5)
     )
 
@@ -590,7 +604,12 @@ def compute_dobih_coverage(activities):
     for hill in hills:
         cnt = climb_counts.get(hill["id"], 0)
         if cnt > 0:
-            entry = {"name": hill["name"], "height_m": hill["height_m"], "count": cnt}
+            entry = {
+                "name": hill["name"],
+                "height_m": hill["height_m"],
+                "count": cnt,
+                "activity_id": latest_acts.get(hill["id"]),
+            }
             for c in hill["codes"]:
                 bagged_by_list[c].append(entry)
             for c in hill["countries"]:
@@ -675,7 +694,7 @@ def compute_global_coverage(activities, peaks_sorted):
                     list_totals[c] += 1
                 grid[(int(math.floor(lat / 0.05)), int(math.floor(lng / 0.05)))].append(pk)
 
-        climb_counts = _match_activities_to_hills(activities, grid, GLOBAL_MATCH_RADIUS_M)
+        climb_counts, latest_acts = _match_activities_to_hills(activities, grid, GLOBAL_MATCH_RADIUS_M)
 
         # Also match bagged peaks by normalized name + country so peaks whose
         # short summit spur was simplified away in Strava's summary_polyline
@@ -683,6 +702,7 @@ def compute_global_coverage(activities, peaks_sorted):
         act_by_id = {a["id"]: a for a in activities}
         peak_heights = {}
         peak_name_counts = collections.Counter()
+        peak_name_act = {}
         for p in peaks_sorted:
             if p.get("type") == "Ski":
                 continue
@@ -710,6 +730,8 @@ def compute_global_coverage(activities, peaks_sorted):
                 )
                 if matched:
                     peak_name_counts[pk["id"]] += 1
+                    if p.get("activity_id"):
+                        peak_name_act[pk["id"]] = p["activity_id"]
                     if p.get("height_m", 0) > peak_heights.get(pk["id"], 0):
                         peak_heights[pk["id"]] = p["height_m"]
 
@@ -718,7 +740,8 @@ def compute_global_coverage(activities, peaks_sorted):
             cnt = max(climb_counts.get(pk["id"], 0), peak_name_counts.get(pk["id"], 0))
             if cnt > 0:
                 h = pk["height_m"] or peak_heights.get(pk["id"], 0)
-                entry = {"name": pk["name"], "height_m": h, "count": cnt}
+                aid = latest_acts.get(pk["id"]) or peak_name_act.get(pk["id"])
+                entry = {"name": pk["name"], "height_m": h, "count": cnt, "activity_id": aid}
                 for c in pk["codes"]:
                     bagged_by_list[c].append(entry)
 
@@ -741,18 +764,30 @@ def compute_global_coverage(activities, peaks_sorted):
     # country, with repeat climb counts.
     act_by_id = {a["id"]: a for a in activities}
     by_country_tally = collections.defaultdict(collections.Counter)
+    by_country_act = collections.defaultdict(dict)
     for p in peaks_sorted:
         if _is_lift_ski_peak(p, act_by_id):
             continue
         country = p.get("location_country")
         if not country or country in ("United Kingdom", "Isle of Man"):
             continue
-        by_country_tally[country][(p["name"], p["height_m"])] += 1
+        key = (p["name"], p["height_m"])
+        by_country_tally[country][key] += 1
+        if p.get("activity_id"):
+            by_country_act[country][key] = p["activity_id"]
 
     global_countries = []
     for country, tally in by_country_tally.items():
         summits_sorted = sorted(
-            [{"name": n, "height_m": h, "count": cnt} for (n, h), cnt in tally.items()],
+            [
+                {
+                    "name": n,
+                    "height_m": h,
+                    "count": cnt,
+                    "activity_id": by_country_act[country].get((n, h)),
+                }
+                for (n, h), cnt in tally.items()
+            ],
             key=lambda s: (-s["height_m"], s["name"]),
         )
         global_countries.append({
@@ -770,24 +805,24 @@ def save_state(state):
 
     # Backfill location_country and flag on peaks from their activity's
     # start_latlng (Strava frequently returns location_country=null).
-    if any(not p.get("location_country") and p.get("activity_id") in state["activities"] for p in peaks_sorted):
-        try:
-            country_polys = fetch_country_polygons()
-        except Exception as e:
-            print(f"Failed to load country polygons ({e!r}) - country flags will be omitted", file=sys.stderr)
-            country_polys = None
-        if country_polys:
-            for p in peaks_sorted:
-                if not p.get("location_country"):
-                    a = state["activities"].get(p.get("activity_id"))
-                    ll = a.get("start_latlng") if a else None
-                    if ll and len(ll) == 2:
-                        c = country_for_latlng(ll[0], ll[1], country_polys)
-                        if c:
-                            p["location_country"] = c
-                            p["flag"] = flag_for_country(c)
-                elif not p.get("flag"):
-                    p["flag"] = flag_for_country(p["location_country"])
+    country_polys = None
+    try:
+        country_polys = fetch_country_polygons()
+    except Exception as e:
+        print(f"Failed to load country polygons ({e!r}) - using cached countries", file=sys.stderr)
+
+    if country_polys:
+        for p in peaks_sorted:
+            if not p.get("location_country"):
+                a = state["activities"].get(p.get("activity_id"))
+                ll = a.get("start_latlng") if a else None
+                if ll and len(ll) == 2:
+                    c = country_for_latlng(ll[0], ll[1], country_polys)
+                    if c:
+                        p["location_country"] = c
+                        p["flag"] = flag_for_country(c)
+            elif not p.get("flag"):
+                p["flag"] = flag_for_country(p["location_country"])
 
     latest_peaks = [dict(p) for p in reversed(peaks_sorted[-5:])]
     # A single day out often bags several peaks along one route (e.g. a
@@ -860,16 +895,26 @@ def save_state(state):
     # Summit Bag combines Hike, Walk, Run, and TrailRun into a single on-foot
     # counter, so storing that per-bucket double-counted Run and Hike.
     elevation_raw = {b: {} for b in ("Hike", "Run", "Ride", "XC Ski")}
+    distance_raw = {b: {} for b in ("Hike", "Run", "Ride", "XC Ski")}
     for a in state["activities"].values():
         ebucket = elevation_bucket_for(a.get("sport_type") or a.get("type"))
-        gain = a.get("total_elevation_gain") or 0
         date_str = a.get("start_date_local") or a.get("start_date")
-        if ebucket and gain > 0 and date_str:
+        if ebucket and date_str:
             year = int(date_str[:4])
-            elevation_raw[ebucket][year] = elevation_raw[ebucket].get(year, 0.0) + gain
+            gain = a.get("total_elevation_gain") or 0
+            if gain > 0:
+                elevation_raw[ebucket][year] = elevation_raw[ebucket].get(year, 0.0) + gain
+            dist_km = (a.get("distance") or 0) / 1000.0
+            if dist_km > 0:
+                distance_raw[ebucket][year] = distance_raw[ebucket].get(year, 0.0) + dist_km
     elevation = {
         b: {yr: round(v) for yr, v in sorted(by_year.items()) if round(v) > 0}
         for b, by_year in elevation_raw.items()
+        if any(round(v) > 0 for v in by_year.values())
+    }
+    distance_by_year = {
+        b: {yr: round(v) for yr, v in sorted(by_year.items()) if round(v) > 0}
+        for b, by_year in distance_raw.items()
         if any(round(v) > 0 for v in by_year.values())
     }
     total_elevation_m = sum(
@@ -883,6 +928,80 @@ def save_state(state):
             distance_totals_km[bucket] += a["distance"] / 1000.0
     distance_totals_km = {k: round(v) for k, v in distance_totals_km.items()}
 
+    # Biggest single-activity days (outdoor activities only)
+    acts_list = list(state["activities"].values())
+    act_by_id = {a["id"]: a for a in acts_list}
+    biggest_days = []
+    for label, types, field, div, unit in (
+        ("Longest run", {"Run", "TrailRun"}, "distance", 1000.0, "km"),
+        ("Longest ride", {"Ride", "MountainBikeRide", "GravelRide", "EBikeRide"}, "distance", 1000.0, "km"),
+        ("Longest hike", {"Hike", "Walk", "Snowshoe"}, "distance", 1000.0, "km"),
+        ("Biggest climb", DOBIH_ACTIVITY_TYPES, "total_elevation_gain", 1.0, "m"),
+    ):
+        cands = [a for a in acts_list if (a.get("sport_type") or a.get("type")) in types and (a.get(field) or 0) > 0]
+        if cands:
+            best = max(cands, key=lambda a: a.get(field) or 0)
+            val = best[field] / div
+            val_str = f"{round(val):,} {unit}" if unit == "m" else f"{val:.1f} {unit}"
+            biggest_days.append({
+                "label": label,
+                "value": val_str,
+                "name": best["name"],
+                "date": best["start_date"][:10],
+                "activity_id": best["id"],
+            })
+    summit_act_counts = collections.Counter(
+        p["activity_id"] for p in peaks_sorted
+        if p.get("activity_id") and not _is_lift_ski_peak(p, act_by_id)
+    )
+    if summit_act_counts:
+        top_aid, top_cnt = summit_act_counts.most_common(1)[0]
+        best_a = act_by_id.get(top_aid, {})
+        biggest_days.append({
+            "label": "Most summits",
+            "value": f"{top_cnt} peaks",
+            "name": best_a.get("name", ""),
+            "date": (best_a.get("start_date") or "")[:10],
+            "activity_id": top_aid,
+        })
+
+    # Countries visited: auto-detected from real outdoor GPS activities +
+    # merged with manual additions in _data/countries_visited.yml.
+    visited_country_names = set()
+    if country_polys:
+        for a in acts_list:
+            st = a.get("sport_type") or a.get("type")
+            if st not in DOBIH_ACTIVITY_TYPES:
+                continue
+            ll = a.get("start_latlng")
+            if ll and len(ll) == 2:
+                c = country_for_latlng(ll[0], ll[1], country_polys)
+                if c:
+                    visited_country_names.add(c)
+    else:
+        for p in peaks_sorted:
+            if p.get("location_country"):
+                visited_country_names.add(p["location_country"])
+    if COUNTRIES_MANUAL_FILE.exists():
+        with open(COUNTRIES_MANUAL_FILE, encoding="utf-8") as f:
+            manual = yaml.safe_load(f) or {}
+        for c in manual.get("extra_countries", []) or []:
+            visited_country_names.add(COUNTRY_NAME_NORMALIZE.get(c, c))
+    # Exclude non-sovereign territories from the /195 UN denominator while
+    # still showing their flags in the grid.
+    NON_UN_TERRITORIES = {"Isle of Man", "Faroe Islands"}
+    un_visited = [c for c in visited_country_names if c not in NON_UN_TERRITORIES]
+    countries_visited = {
+        "count": len(un_visited),
+        "total": 195,
+        "pct": round(len(un_visited) / 195 * 100, 1),
+        "countries": [
+            {"name": c, "flag": flag_for_country(c)}
+            for c in sorted(visited_country_names)
+            if flag_for_country(c)
+        ],
+    }
+
     hill_lists, country_hills = compute_dobih_coverage(state["activities"].values())
     global_lists, global_countries = compute_global_coverage(state["activities"].values(), peaks_sorted)
     all_countries = sorted(
@@ -894,7 +1013,7 @@ def save_state(state):
     climb_tally = collections.Counter()
     peak_meta = {}
     for p in peaks_sorted:
-        if p.get("type") == "Ski":
+        if _is_lift_ski_peak(p, act_by_id):
             continue
         key = (p["name"], p["height_m"])
         climb_tally[key] += 1
@@ -905,6 +1024,7 @@ def save_state(state):
             "height_m": height_m,
             "count": cnt,
             "flag": peak_meta[(name, height_m)].get("flag"),
+            "activity_id": peak_meta[(name, height_m)].get("activity_id"),
         }
         for (name, height_m), cnt in climb_tally.most_common()
         if cnt > 1
@@ -919,11 +1039,14 @@ def save_state(state):
         "latest_peaks": latest_peaks,
         "top_peaks": top_peaks,
         "most_climbed": most_climbed,
+        "biggest_days": biggest_days,
         "hill_lists": hill_lists,
         "global_lists": global_lists,
         "summits_by_country": all_countries,
+        "countries_visited": countries_visited,
         "peaks": peaks_sorted,
         "elevation": elevation,
+        "distance": distance_by_year,
         "total_elevation_m": round(total_elevation_m),
         "distance_totals_km": distance_totals_km,
         "recent_public_activities": recent_public_activities,

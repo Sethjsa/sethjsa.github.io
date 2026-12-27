@@ -1,0 +1,6 @@
+# Manual additions for countries visited without a logged outdoor GPS activity
+# on Strava. Merged with auto-detected GPS countries by
+# scripts/update_summitbag_stats.py.
+extra_countries:
+  - South Korea
+  - Morocco

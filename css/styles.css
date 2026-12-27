@@ -839,3 +839,137 @@ ol.lb-top-rated li {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* stealth Strava links on peaks & biggest days */
+a.stealth-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.stealth-link:hover {
+  text-decoration: underline;
+  text-decoration-color: #bbb;
+}
+
+.biggest-days-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85em;
+}
+
+.biggest-days-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding: 1px 0;
+}
+
+.biggest-day-label {
+  color: #666;
+}
+
+/* countries visited */
+.countries-stat {
+  margin: 0 0 0.3em;
+}
+
+.countries-flags {
+  font-size: 1.4em;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.countries-flags span {
+  cursor: default;
+}
+
+/* lightweight gallery lightbox */
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lb-figure {
+  margin: 0;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+}
+
+.lb-figure img {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+  border-radius: 2px;
+}
+
+.lb-figure img.zoomed {
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  cursor: zoom-out;
+}
+
+.lb-figure figcaption {
+  margin-top: 0.6em;
+  color: #eee;
+  font-size: 0.85em;
+  text-align: center;
+}
+
+.lb-cap-meta {
+  display: block;
+  color: #aaa;
+  font-size: 0.85em;
+  margin-top: 0.15em;
+}
+
+.lb-btn {
+  position: fixed;
+  background: none;
+  border: none;
+  color: #ddd;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.3em 0.5em;
+  user-select: none;
+}
+
+.lb-btn:hover {
+  color: #fff;
+}
+
+.lb-close {
+  top: 0.5rem;
+  right: 0.8rem;
+}
+
+.lb-prev {
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-next {
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}

@@ -23,7 +23,9 @@
           {% assign caption = site.data.gallery_captions[img.name] %}
           {% assign meta = site.data.gallery_metadata[img.name] %}
           {% assign dims = site.data.gallery_dimensions[img.name] %}
-          <a href="{{ img.path }}" target="_blank">
+          <a href="{{ img.path }}" target="_blank"
+             data-caption="{{ caption | default: '' | escape }}"
+             data-meta="{% if meta %}{% if meta.location %}{{ meta.location }}{% endif %}{% if meta.film %}{% if meta.location %} · {% endif %}{{ meta.film }}{% endif %}{% if meta.date %}{% if meta.location or meta.film %} · {% endif %}{{ meta.date }}{% endif %}{% endif %}">
             <img src="{{ img.path }}" alt="{{ caption | default: '' }}"
               {% if dims %}width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
               {% if forloop.index0 < 6 %}loading="eager"{% if forloop.index0 == 0 %} fetchpriority="high"{% endif %}{% else %}loading="lazy"{% endif %}>
@@ -44,17 +46,86 @@
       </div>
 
     </section>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="">
+        <figcaption id="lb-cap"></figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
+    </div>
+
     <script>
-      const gallery = document.querySelector('.gallery');
-      gallery.querySelectorAll('img').forEach((img, i) => {
-        img.style.transitionDelay = `${Math.min(i * 25, 400)}ms`;
-        const reveal = () => img.classList.add('loaded');
-        if (img.complete) {
-          reveal();
-        } else {
-          img.addEventListener('load', reveal);
+      (function () {
+        var gallery = document.querySelector('.gallery');
+        var links = Array.prototype.slice.call(gallery.querySelectorAll('a'));
+        links.forEach(function (a, i) {
+          var img = a.querySelector('img');
+          img.style.transitionDelay = Math.min(i * 25, 400) + 'ms';
+          var reveal = function () { img.classList.add('loaded'); };
+          if (img.complete) { reveal(); } else { img.addEventListener('load', reveal); }
+        });
+
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lb-img');
+        var lbCap = document.getElementById('lb-cap');
+        var idx = -1;
+
+        function show(i) {
+          idx = (i + links.length) % links.length;
+          var a = links[idx];
+          lbImg.classList.remove('zoomed');
+          lbImg.src = a.getAttribute('href');
+          lbImg.alt = a.dataset.caption || '';
+          lbCap.textContent = '';
+          if (a.dataset.caption) {
+            var c = document.createElement('span');
+            c.className = 'lb-cap-text';
+            c.textContent = a.dataset.caption;
+            lbCap.appendChild(c);
+          }
+          if (a.dataset.meta) {
+            var m = document.createElement('span');
+            m.className = 'lb-cap-meta';
+            m.textContent = a.dataset.meta;
+            lbCap.appendChild(m);
+          }
+          lb.hidden = false;
+          document.body.style.overflow = 'hidden';
         }
-      });
+
+        function close() {
+          lb.hidden = true;
+          lbImg.classList.remove('zoomed');
+          document.body.style.overflow = '';
+        }
+
+        links.forEach(function (a, i) {
+          a.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            show(i);
+          });
+        });
+
+        lbImg.addEventListener('click', function (e) {
+          e.stopPropagation();
+          lbImg.classList.toggle('zoomed');
+        });
+        lb.querySelector('.lb-close').addEventListener('click', close);
+        lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+        lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+
+        document.addEventListener('keydown', function (e) {
+          if (lb.hidden) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') show(idx - 1);
+          else if (e.key === 'ArrowRight') show(idx + 1);
+        });
+      })();
     </script>
   </body>
 </html>

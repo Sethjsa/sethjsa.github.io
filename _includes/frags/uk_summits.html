@@ -13,7 +13,7 @@
           <ul class="hill-group-summits">
             {% for s in hl.summits %}
               <li>
-                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
+                {% if s.activity_id %}<a class="stealth-link" href="https://www.strava.com/activities/{{ s.activity_id }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
               </li>
             {% endfor %}
           </ul>
@@ -34,7 +34,7 @@
           <ul class="hill-group-summits">
             {% for s in gl.summits %}
               <li>
-                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
+                {% if s.activity_id %}<a class="stealth-link" href="https://www.strava.com/activities/{{ s.activity_id }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
               </li>
             {% endfor %}
           </ul>
@@ -57,7 +57,7 @@
           <ul class="hill-group-summits">
             {% for s in c.summits %}
               <li>
-                {{ s.name }}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
+                {% if s.activity_id %}<a class="stealth-link" href="https://www.strava.com/activities/{{ s.activity_id }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% if s.height_m > 0 %} <span class="peak-height">&ndash; {{ s.height_m }}m</span>{% endif %}{% if s.count > 1 %} <span class="peak-count">&times;{{ s.count }}</span>{% endif %}
               </li>
             {% endfor %}
           </ul>
