@@ -4989,6 +4989,10 @@ distance_totals_km:
   Run: 7587
   Ride: 10854
   Hike: 3119
+eddington_km:
+  Run: 26
+  Ride: 44
+  Hike: 21
 recent_public_activities:
 - id: 21471059828
   name: 60' Fleshwick + Bradda

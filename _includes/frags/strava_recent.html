@@ -32,6 +32,15 @@
     <span style="color:var(--series-ride); font-weight:600;">{{ sb.distance_totals_km.Ride }} km</span> cycled
     &middot;
     <span style="color:var(--series-hike); font-weight:600;">{{ sb.distance_totals_km.Hike }} km</span> hiked
+    {% if sb.eddington_km %}
+      &middot;
+      <span title="Eddington number (km): largest E with at least E days of E km">
+        Eddington:
+        <span style="color:var(--series-run); font-weight:600;">{{ sb.eddington_km.Run }}</span> /
+        <span style="color:var(--series-ride); font-weight:600;">{{ sb.eddington_km.Ride }}</span> /
+        <span style="color:var(--series-hike); font-weight:600;">{{ sb.eddington_km.Hike }}</span>
+      </span>
+    {% endif %}
     &middot; updated {{ sb.last_updated }}
   </p>
 </div>

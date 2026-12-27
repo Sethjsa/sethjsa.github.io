@@ -869,19 +869,35 @@ a.stealth-link:hover {
   color: #666;
 }
 
-/* countries visited */
-.countries-stat {
-  margin: 0 0 0.3em;
+/* countries visited world map */
+.countries-map-wrap {
+  max-width: 720px;
 }
 
-.countries-flags {
-  font-size: 1.4em;
-  line-height: 1.6;
-  margin: 0;
+.countries-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.countries-flags span {
-  cursor: default;
+.cm-country {
+  fill: #e2e2df;
+  stroke: #fff;
+  stroke-width: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.cm-visited {
+  fill: var(--series-hike);
+}
+
+.cm-visited:hover {
+  opacity: 0.78;
+}
+
+.cm-dot {
+  stroke: #fff;
+  stroke-width: 0.6;
 }
 
 /* lightweight gallery lightbox */

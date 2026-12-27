@@ -64,12 +64,11 @@
         {% if cv and cv.countries.size > 0 %}
           <p class="media-section-title">Countries</p>
           <div class="widget-box countries-visited-viz">
-            <p class="countries-stat">
-              <span class="sq-stat-value" style="display:inline;">{{ cv.count }}</span>
-              <span class="lfm-sub" style="display:inline;">/ {{ cv.total }} countries ({{ cv.pct }}%)</span>
-            </p>
-            <p class="countries-flags">
-              {% for c in cv.countries %}<span title="{{ c.name }}">{{ c.flag }}</span> {% endfor %}
+            <div class="countries-map-wrap">
+              {% include frags/countries_map.svg %}
+            </div>
+            <p style="font-size:0.75em; color:#999; margin:0.4em 0 0;">
+              <strong style="color:#444;">{{ cv.count }}</strong> / {{ cv.total }} countries ({{ cv.pct }}%)
             </p>
           </div>
         {% endif %}

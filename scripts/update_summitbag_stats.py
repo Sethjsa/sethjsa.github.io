@@ -53,7 +53,19 @@ DATA_FILE = REPO_ROOT / "_data" / "summitbag_stats.yml"
 ACTIVITIES_FILE = REPO_ROOT / "_data" / "summitbag_activities.json"
 DOBIH_FILE = REPO_ROOT / "scripts" / "data" / "dobih_hills.csv"
 GLOBAL_PEAKS_FILE = REPO_ROOT / "scripts" / "data" / "global_peaks.csv"
+WORLD_MAP_DATA = REPO_ROOT / "scripts" / "data" / "world_110m.json"
+COUNTRIES_MAP_SVG = REPO_ROOT / "_includes" / "frags" / "countries_map.svg"
 COUNTRIES_MANUAL_FILE = REPO_ROOT / "_data" / "countries_visited.yml"
+
+# Coordinates (lat, lng) for small islands/city-states omitted from 110m world
+# polygons, rendered as small markers when visited.
+SMALL_TERRITORY_COORDS = {
+    "MT": (35.9, 14.4),
+    "SG": (1.35, 103.82),
+    "IM": (54.23, -4.55),
+    "FO": (62.0, -6.8),
+    "LU": (49.8, 6.13),
+}
 
 # Ordered list of British & Irish hill lists to report coverage for (codes
 # match DoBIH v18.6 classification columns; "Manx" is synthetic for all DoBIH
@@ -426,6 +438,7 @@ def load_state():
         "peaks": {},
         "activities": {},
         "cached_cities": {},
+        "cached_countries": [],
     }
     if DATA_FILE.exists():
         with open(DATA_FILE) as f:
@@ -442,6 +455,10 @@ def load_state():
             for a in raw.get("recent_public_activities", [])
             if a.get("id") and a.get("location_city")
         }
+        state["cached_countries"] = [
+            c["name"] for c in (raw.get("countries_visited") or {}).get("countries", [])
+            if c.get("name")
+        ]
     if ACTIVITIES_FILE.exists():
         with open(ACTIVITIES_FILE) as f:
             raw_activities = json.load(f)
@@ -800,6 +817,61 @@ def compute_global_coverage(activities, peaks_sorted):
     return global_lists, global_countries
 
 
+def render_countries_map_svg(visited_country_names):
+    """Render a lightweight inline SVG world map highlighting visited countries
+    (plus small markers for visited islands/micro-states omitted from 110m)."""
+    if not WORLD_MAP_DATA.exists():
+        return
+    with open(WORLD_MAP_DATA, encoding="utf-8") as f:
+        world = json.load(f)
+
+    visited_iso = {COUNTRY_TO_ISO2[c] for c in visited_country_names if c in COUNTRY_TO_ISO2}
+    W, H = 720.0, 340.0
+    LAT_MAX, LAT_MIN = 84.0, -58.0
+
+    def proj(lng, lat):
+        x = (lng + 180.0) / 360.0 * W
+        y = (LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * H
+        return x, y
+
+    rendered_iso = set()
+    parts = [
+        f'<svg class="countries-map-svg" viewBox="0 0 {int(W)} {int(H)}" role="img" aria-label="World map of visited countries" xmlns="http://www.w3.org/2000/svg">'
+    ]
+    for feat in world:
+        iso2 = feat.get("iso2") or ""
+        name = feat.get("name") or ""
+        is_visited = iso2 in visited_iso
+        if is_visited:
+            rendered_iso.add(iso2)
+        d_segs = []
+        for ring in feat["polys"]:
+            if len(ring) < 3:
+                continue
+            coords = []
+            for lng, lat in ring:
+                x, y = proj(lng, lat)
+                coords.append(f"{x:.1f},{y:.1f}")
+            d_segs.append("M" + "L".join(coords) + "Z")
+        if not d_segs:
+            continue
+        cls = "cm-country cm-visited" if is_visited else "cm-country"
+        safe_name = name.replace("&", "&amp;").replace("<", "&lt;")
+        parts.append(f'<path class="{cls}" d="{" ".join(d_segs)}"><title>{safe_name}</title></path>')
+
+    # Add small markers for visited micro-states / islands absent from 110m
+    iso_to_name = {COUNTRY_TO_ISO2[c]: c for c in visited_country_names if c in COUNTRY_TO_ISO2}
+    for iso2 in sorted(visited_iso - rendered_iso):
+        if iso2 in SMALL_TERRITORY_COORDS:
+            lat, lng = SMALL_TERRITORY_COORDS[iso2]
+            x, y = proj(lng, lat)
+            safe_name = iso_to_name.get(iso2, iso2).replace("&", "&amp;")
+            parts.append(f'<circle class="cm-visited cm-dot" cx="{x:.1f}" cy="{y:.1f}" r="2.8"><title>{safe_name}</title></circle>')
+
+    parts.append("</svg>\n")
+    COUNTRIES_MAP_SVG.write_text("\n".join(parts), encoding="utf-8")
+
+
 def save_state(state):
     peaks_sorted = sorted(state["peaks"].values(), key=lambda p: p["date"])
 
@@ -922,11 +994,35 @@ def save_state(state):
     )
 
     distance_totals_km = {"Run": 0.0, "Ride": 0.0, "Hike": 0.0}
+    daily_km = {k: collections.defaultdict(float) for k in ("Run", "Ride", "Hike")}
+    outdoor_bucket_types = {
+        "Run": {"Run", "TrailRun"},
+        "Ride": {"Ride", "MountainBikeRide", "GravelRide", "EBikeRide"},
+        "Hike": {"Hike", "Walk", "Snowshoe"},
+    }
     for a in state["activities"].values():
-        bucket = bucket_for(a.get("sport_type") or a.get("type"))
+        st = a.get("sport_type") or a.get("type")
+        bucket = bucket_for(st)
         if bucket in distance_totals_km and a.get("distance"):
-            distance_totals_km[bucket] += a["distance"] / 1000.0
+            km = a["distance"] / 1000.0
+            distance_totals_km[bucket] += km
+            if st in outdoor_bucket_types[bucket]:
+                day = (a.get("start_date_local") or a.get("start_date") or "")[:10]
+                if day:
+                    daily_km[bucket][day] += km
     distance_totals_km = {k: round(v) for k, v in distance_totals_km.items()}
+
+    def _eddington(day_map):
+        vals = sorted(day_map.values(), reverse=True)
+        e = 0
+        for i, v in enumerate(vals, 1):
+            if v >= i:
+                e = i
+            else:
+                break
+        return e
+
+    eddington_km = {k: _eddington(daily_km[k]) for k in ("Run", "Ride", "Hike")}
 
     # Biggest single-activity days (outdoor activities only)
     acts_list = list(state["activities"].values())
@@ -979,6 +1075,7 @@ def save_state(state):
                 if c:
                     visited_country_names.add(c)
     else:
+        visited_country_names.update(state.get("cached_countries", []))
         for p in peaks_sorted:
             if p.get("location_country"):
                 visited_country_names.add(p["location_country"])
@@ -1049,11 +1146,14 @@ def save_state(state):
         "distance": distance_by_year,
         "total_elevation_m": round(total_elevation_m),
         "distance_totals_km": distance_totals_km,
+        "eddington_km": eddington_km,
         "recent_public_activities": recent_public_activities,
     }
     with open(DATA_FILE, "w") as f:
         f.write("# Auto-generated by scripts/update_summitbag_stats.py - do not hand-edit.\n")
         yaml.dump(out, f, sort_keys=False, allow_unicode=True)
+
+    render_countries_map_svg(visited_country_names)
 
     activities_sorted = sorted(state["activities"].values(), key=lambda a: a["start_date"])
     with open(ACTIVITIES_FILE, "w") as f:

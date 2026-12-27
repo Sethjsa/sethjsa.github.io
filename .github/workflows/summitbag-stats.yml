@@ -51,12 +51,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- _data/summitbag_stats.yml _data/summitbag_activities.json; then
+          if git diff --quiet -- _data/summitbag_stats.yml _data/summitbag_activities.json _includes/frags/countries_map.svg; then
             echo "No changes to commit"
             exit 0
           fi
           cp _data/summitbag_stats.yml /tmp/summitbag_stats.yml
           cp _data/summitbag_activities.json /tmp/summitbag_activities.json
+          cp _includes/frags/countries_map.svg /tmp/countries_map.svg
           # A long run (this one can take hours) can finish after other
           # commits have landed on master. A plain rebase can hit a real
           # content conflict on these generated files (not just
@@ -67,7 +68,8 @@ jobs:
           for i in 1 2 3 4 5; do
             cp /tmp/summitbag_stats.yml _data/summitbag_stats.yml
             cp /tmp/summitbag_activities.json _data/summitbag_activities.json
-            git add _data/summitbag_stats.yml _data/summitbag_activities.json
+            cp /tmp/countries_map.svg _includes/frags/countries_map.svg
+            git add _data/summitbag_stats.yml _data/summitbag_activities.json _includes/frags/countries_map.svg
             git commit -m "Update Summit Bag stats"
             if git push; then
               exit 0
