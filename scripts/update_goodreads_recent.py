@@ -16,6 +16,7 @@ Usage:
 """
 import os
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -30,11 +31,37 @@ DATA_FILE = REPO_ROOT / "_data" / "goodreads_recent.yml"
 KEEP = 10
 
 
-def fetch_rss():
-    url = os.environ["GOODREADS_RSS_URL"]
+def fetch_rss(url=None):
+    url = url or os.environ["GOODREADS_RSS_URL"]
     req = urllib.request.Request(url, headers={"User-Agent": "sethjsa.github.io stats script"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read()
+
+
+def shelf_url(base_url, shelf):
+    parts = urllib.parse.urlsplit(base_url)
+    qs = urllib.parse.parse_qs(parts.query, keep_blank_values=True)
+    qs["shelf"] = [shelf]
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(qs, doseq=True), parts.fragment))
+
+
+def parse_currently_reading(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    items = []
+    for item in root.findall(".//item"):
+        title_el = item.find("title")
+        author_el = item.find("author_name")
+        book_id_el = item.find("book_id")
+        title = title_el.text.strip() if title_el is not None and title_el.text else None
+        if not title:
+            continue
+        book_id = book_id_el.text if book_id_el is not None else None
+        items.append({
+            "title": title,
+            "author": author_el.text.strip() if author_el is not None and author_el.text else None,
+            "url": f"https://www.goodreads.com/book/show/{book_id}" if book_id else None,
+        })
+    return items
 
 
 def parse_items(xml_bytes):
@@ -67,16 +94,25 @@ def parse_items(xml_bytes):
 
 
 def main():
+    base_url = os.environ["GOODREADS_RSS_URL"]
     try:
-        xml_bytes = fetch_rss()
+        xml_bytes = fetch_rss(base_url)
     except Exception as e:
         print(f"Failed to fetch Goodreads RSS ({e!r}) - leaving existing data alone", file=sys.stderr)
         return
     items = parse_items(xml_bytes)
     items.sort(key=lambda i: i["read_at"], reverse=True)
 
+    currently_reading = []
+    try:
+        cr_xml = fetch_rss(shelf_url(base_url, "currently-reading"))
+        currently_reading = parse_currently_reading(cr_xml)
+    except Exception as e:
+        print(f"Failed to fetch Goodreads currently-reading shelf ({e!r})", file=sys.stderr)
+
     out = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "currently_reading": currently_reading,
         "recent": items[:KEEP],
     }
     with open(DATA_FILE, "w") as f:

@@ -1022,6 +1022,14 @@ def save_state(state):
                 break
         return e
 
+    outdoor_moving_secs = sum(
+        (a.get("moving_time") or 0)
+        for a in state["activities"].values()
+        if (a.get("sport_type") or a.get("type")) in DOBIH_ACTIVITY_TYPES
+    )
+    outdoor_moving_hours = round(outdoor_moving_secs / 3600)
+    outdoor_moving_days = round(outdoor_moving_secs / 86400)
+
     eddington_km = {k: _eddington(daily_km[k]) for k in ("Run", "Ride", "Hike")}
 
     # Biggest single-activity days (outdoor activities only)
@@ -1146,6 +1154,8 @@ def save_state(state):
         "distance": distance_by_year,
         "total_elevation_m": round(total_elevation_m),
         "distance_totals_km": distance_totals_km,
+        "outdoor_moving_hours": outdoor_moving_hours,
+        "outdoor_moving_days": outdoor_moving_days,
         "eddington_km": eddington_km,
         "recent_public_activities": recent_public_activities,
     }

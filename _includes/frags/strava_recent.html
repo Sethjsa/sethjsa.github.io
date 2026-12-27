@@ -32,6 +32,10 @@
     <span style="color:var(--series-ride); font-weight:600;">{{ sb.distance_totals_km.Ride }} km</span> cycled
     &middot;
     <span style="color:var(--series-hike); font-weight:600;">{{ sb.distance_totals_km.Hike }} km</span> hiked
+    {% if sb.outdoor_moving_hours %}
+      &middot;
+      {{ sb.outdoor_moving_hours }} hrs ({{ sb.outdoor_moving_days }} days) moving
+    {% endif %}
     {% if sb.eddington_km %}
       &middot;
       <span title="Eddington number (km): largest E with at least E days of E km">

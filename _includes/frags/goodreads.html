@@ -1,7 +1,15 @@
 {% assign gr_recent = site.data.goodreads_recent %}
-{% if gr_recent.recent.size > 0 %}
+{% if gr_recent.recent.size > 0 or gr_recent.currently_reading.size > 0 %}
 <p class="media-section-title">Books</p>
 <div class="widget-box letterboxd-viz">
+  {% if gr_recent.currently_reading and gr_recent.currently_reading.size > 0 %}
+    <p style="font-size:0.85em; margin:0 0 0.6em;">
+      <span style="color:#999;">Currently reading:</span>
+      {% for b in gr_recent.currently_reading %}
+        {% if b.url %}<a href="{{ b.url }}" target="_blank" rel="noopener">{{ b.title }}</a>{% else %}{{ b.title }}{% endif %}{% if b.author %} <span style="color:#777;">by {{ b.author }}</span>{% endif %}{% unless forloop.last %} &middot; {% endunless %}
+      {% endfor %}
+    </p>
+  {% endif %}
   <p class="lb-section-title">Recently read</p>
   <div class="lb-recent-scroll">
     {% for b in gr_recent.recent %}

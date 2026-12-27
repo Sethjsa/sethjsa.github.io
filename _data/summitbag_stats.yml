@@ -4989,6 +4989,8 @@ distance_totals_km:
   Run: 7587
   Ride: 10854
   Hike: 3119
+outdoor_moving_hours: 1846
+outdoor_moving_days: 77
 eddington_km:
   Run: 26
   Ride: 44
