@@ -2,5 +2,15 @@
 # on Strava. Merged with auto-detected GPS countries by
 # scripts/update_summitbag_stats.py.
 extra_countries:
+  - Austria
+  - Croatia
+  - Denmark
+  - India
+  - Latvia
+  - Lithuania
+  - Montenegro
+  - Norway
+  - Qatar
   - South Korea
-  - Morocco
+  - Spain
+  - Sweden

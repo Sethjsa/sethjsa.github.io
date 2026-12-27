@@ -1619,16 +1619,22 @@ summits_by_country:
     count: 1
     activity_id: 11006042996
 countries_visited:
-  count: 23
+  count: 33
   total: 195
-  pct: 11.8
+  pct: 16.9
   countries:
+  - name: Austria
+    flag: 🇦🇹
   - name: Belgium
     flag: 🇧🇪
   - name: China
     flag: 🇨🇳
+  - name: Croatia
+    flag: 🇭🇷
   - name: Czech Republic
     flag: 🇨🇿
+  - name: Denmark
+    flag: 🇩🇰
   - name: Estonia
     flag: 🇪🇪
   - name: Faroe Islands
@@ -1643,6 +1649,8 @@ countries_visited:
     flag: 🇭🇺
   - name: Iceland
     flag: 🇮🇸
+  - name: India
+    flag: 🇮🇳
   - name: Indonesia
     flag: 🇮🇩
   - name: Ireland
@@ -1653,20 +1661,32 @@ countries_visited:
     flag: 🇮🇹
   - name: Japan
     flag: 🇯🇵
+  - name: Latvia
+    flag: 🇱🇻
+  - name: Lithuania
+    flag: 🇱🇹
   - name: Luxembourg
     flag: 🇱🇺
   - name: Malta
     flag: 🇲🇹
-  - name: Morocco
-    flag: 🇲🇦
+  - name: Montenegro
+    flag: 🇲🇪
   - name: Netherlands
     flag: 🇳🇱
+  - name: Norway
+    flag: 🇳🇴
+  - name: Qatar
+    flag: 🇶🇦
   - name: Singapore
     flag: 🇸🇬
   - name: Slovenia
     flag: 🇸🇮
   - name: South Korea
     flag: 🇰🇷
+  - name: Spain
+    flag: 🇪🇸
+  - name: Sweden
+    flag: 🇸🇪
   - name: Switzerland
     flag: 🇨🇭
   - name: United Kingdom

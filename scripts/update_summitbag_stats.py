@@ -136,7 +136,8 @@ COUNTRY_TO_ISO2 = {
     "Slovakia": "SK", "Romania": "RO", "Bulgaria": "BG", "Turkey": "TR",
     "Thailand": "TH", "Vietnam": "VN", "Malaysia": "MY", "Taiwan": "TW",
     "India": "IN", "Nepal": "NP", "South Africa": "ZA", "Brazil": "BR",
-    "Argentina": "AR", "Chile": "CL", "Peru": "PE",
+    "Argentina": "AR", "Chile": "CL", "Peru": "PE", "Montenegro": "ME",
+    "Qatar": "QA",
 }
 
 COUNTRY_NAME_NORMALIZE = {
